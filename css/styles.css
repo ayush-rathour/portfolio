@@ -269,7 +269,11 @@ time {
   outline-offset: 4px;
 }
 
-[tabindex="-1"]:focus:not(:focus-visible) {
+/* Elements focused only by script (for example the section a #hash link
+   jumps to) are not keyboard stops, so they never draw a focus ring.
+   Focus still moves there for screen readers. */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
   outline: none;
 }
 

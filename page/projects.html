@@ -24,7 +24,7 @@
     <title>Projects | AR.dev</title>
     <meta
       name="description"
-      content="Case studies by Ayush Rathour: the FinTrack finance PWA, the NOVIQ resource store, the Link Space hub, a paid artist portfolio, a portfolio refresh, plus Python and C projects."
+      content="Case studies by Ayush Rathour: the FinTrack finance PWA, the NOVIQ resource store, the Link Space hub, the DevLog developer journal, a paid artist portfolio, a portfolio refresh, plus Python and C projects."
     />
     <meta name="author" content="Ayush Rathour" />
     <meta name="theme-color" content="#f4f2ed" />
@@ -41,7 +41,7 @@
     <meta property="og:title" content="Projects | AR.dev" />
     <meta
       property="og:description"
-      content="Case studies by Ayush Rathour: the FinTrack finance PWA, the NOVIQ resource store, the Link Space hub, a paid artist portfolio, a portfolio refresh, plus Python and C projects."
+      content="Case studies by Ayush Rathour: the FinTrack finance PWA, the NOVIQ resource store, the Link Space hub, the DevLog developer journal, a paid artist portfolio, a portfolio refresh, plus Python and C projects."
     />
     <meta
       property="og:image"
@@ -59,7 +59,7 @@
     <meta name="twitter:title" content="Projects | AR.dev" />
     <meta
       name="twitter:description"
-      content="Case studies by Ayush Rathour: the FinTrack finance PWA, the NOVIQ resource store, the Link Space hub, a paid artist portfolio, a portfolio refresh, plus Python and C projects."
+      content="Case studies by Ayush Rathour: the FinTrack finance PWA, the NOVIQ resource store, the Link Space hub, the DevLog developer journal, a paid artist portfolio, a portfolio refresh, plus Python and C projects."
     />
     <meta
       name="twitter:image"
@@ -104,7 +104,7 @@
             "@id": "https://ayushrathour.site/page/projects.html#webpage",
             "url": "https://ayushrathour.site/page/projects.html",
             "name": "Projects | AR.dev",
-            "description": "Case studies by Ayush Rathour: the FinTrack finance PWA, the NOVIQ resource store, the Link Space hub, a paid artist portfolio, a portfolio refresh, plus Python and C projects.",
+            "description": "Case studies by Ayush Rathour: the FinTrack finance PWA, the NOVIQ resource store, the Link Space hub, the DevLog developer journal, a paid artist portfolio, a portfolio refresh, plus Python and C projects.",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://ayushrathour.site/#website"
@@ -138,7 +138,7 @@
             "@type": "ItemList",
             "@id": "https://ayushrathour.site/page/projects.html#projects",
             "name": "Projects by Ayush Rathour",
-            "numberOfItems": 7,
+            "numberOfItems": 8,
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -230,6 +230,21 @@
                   "programmingLanguage": "C",
                   "codeRepository": "https://github.com/ayush-rathour/c-projects",
                   "description": "Foundational C programs covering programming logic, pointers, memory concepts and core data structures.",
+                  "author": {
+                    "@id": "https://ayushrathour.site/#person"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
+                "item": {
+                  "@type": "WebApplication",
+                  "name": "DevLog",
+                  "url": "https://devlog.ayushrathour.site/",
+                  "description": "A daily developer journal with a calendar, activity grid, streaks, insights, a timeline and PDF export.",
+                  "applicationCategory": "DeveloperApplication",
+                  "operatingSystem": "Web",
                   "author": {
                     "@id": "https://ayushrathour.site/#person"
                   }
@@ -409,7 +424,7 @@
             </p>
           </div>
           <span class="projects-count"
-            ><span aria-hidden="true">07</span> FEATURED PROJECTS</span
+            ><span aria-hidden="true">08</span> FEATURED PROJECTS</span
           >
         </div>
 
@@ -1026,6 +1041,127 @@
                 <a
                   class="text-link"
                   href="https://github.com/ayush-rathour/c-projects"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View on GitHub
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="lucide lucide-arrow-up-right"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 08 / DevLog -->
+          <article class="project-card">
+            <div class="project-card-top">
+              <span class="project-index">08 / WEB APP</span>
+              <span class="project-status">LIVE · DAILY LOG</span>
+            </div>
+
+            <a
+              class="project-image-link"
+              href="https://devlog.ayushrathour.site"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="Open DevLog &#8599;"
+              aria-label="Open DevLog"
+            >
+              <img
+                class="project-image"
+                src="../assets/Project_Images/devlog_img.webp"
+                alt="DevLog home page: Building. Learning. Documenting. with a weekly view and a 26-week activity grid"
+                loading="lazy"
+                width="1200"
+                height="800"
+              />
+            </a>
+
+            <div class="project-card-content">
+              <p class="project-category">Developer journal · Web</p>
+              <h3>DevLog</h3>
+              <p>
+                A log of my journey in development. Record what I built and
+                learned each day, then look back through a calendar, a 26-week
+                activity grid, streaks, insights and a timeline, and export the
+                whole log as a PDF.
+              </p>
+
+              <ul class="project-tags" aria-label="Topics">
+                <li>Daily log</li>
+                <li>Streaks</li>
+                <li>Calendar</li>
+                <li>Export PDF</li>
+              </ul>
+              <div class="project-links">
+                <button
+                  class="case-open"
+                  type="button"
+                  data-case="devlog"
+                  aria-haspopup="dialog"
+                  aria-label="Read case study: DevLog"
+                >
+                  Read case study
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="lucide lucide-book-open"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 7v14" />
+                    <path
+                      d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                    />
+                  </svg>
+                </button>
+                <a
+                  class="text-link"
+                  href="https://devlog.ayushrathour.site"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live web app
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="lucide lucide-arrow-up-right"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+                <a
+                  class="text-link"
+                  href="https://github.com/ayush-rathour/devlog"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

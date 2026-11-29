@@ -710,6 +710,127 @@
       ],
     },
 
+    /* ---------- 08 · DevLog ---------- */
+    {
+      id: "devlog",
+      type: "Web app",
+      title: "DevLog",
+      tagline: "A log of my journey in development",
+      status: "Live · Daily log",
+      lead: "A daily journal for my development work. I log what I built and learned each day, and DevLog turns those entries into a calendar, an activity grid, streaks, insights and a timeline I can look back on or export as a PDF.",
+      meta: [
+        ["Role", "Designer & developer"],
+        ["Timeline", "Nov 2026 - present"],
+        ["Type", "Daily developer journal"],
+        ["Address", "devlog.ayushrathour.site"],
+      ],
+      image: {
+        src: "../assets/Project_Images/devlog_img.webp",
+        alt: "DevLog home page with the headline Building. Learning. Documenting., a weekly view and a 26-week activity grid",
+      },
+      links: [
+        {
+          label: "Open DevLog",
+          href: "https://devlog.ayushrathour.site",
+        },
+      ],
+      why: {
+        title: "Progress is easy to forget.|A log makes it visible.",
+        body: [
+          "While learning in the open, I kept finishing small things and then losing track of them: a bug fixed, a concept that finally clicked, a feature shipped. Weeks later it was hard to say what I had actually done.",
+          "DevLog gives those small wins a home. One short entry a day builds a record I can scroll back through, and the habit of writing it keeps me consistent.",
+        ],
+        points: [
+          "Log what I did each day in a few lines",
+          "See consistency at a glance with streaks and an activity grid",
+          "Look back by month, by year or as a timeline",
+          "Export the whole log as a PDF to keep or share",
+        ],
+      },
+      how: {
+        title: "Log it,|then look back.",
+        intro:
+          "DevLog is built around a daily habit. Adding an entry takes a moment, and everything else is generated from those entries.",
+        steps: [
+          {
+            title: "Log today",
+            text: "A badge on the home page shows whether today is logged and how many things I got done, so the habit is always in view.",
+          },
+          {
+            title: "Check the week",
+            text: "A This week strip shows the current seven days, with today highlighted.",
+          },
+          {
+            title: "Read the grid",
+            text: "A Last 26 weeks grid shades each day by how much I logged, in the same spirit as a GitHub contribution graph.",
+          },
+          {
+            title: "Track the numbers",
+            text: "Summary cards count days logged, things done, entries this month and the longest streak, with a live streak badge in the header.",
+          },
+          {
+            title: "Browse the calendar",
+            text: "A month calendar lets me step between months and switch the year to see what happened on any day.",
+          },
+          {
+            title: "Export it",
+            text: "An Export PDF button turns the log into a document, so the record is not locked inside the site.",
+          },
+        ],
+      },
+      built: {
+        title: "Small entries,|big picture.",
+        body: [
+          "DevLog is a plain web app with separate views for the calendar, insights and timeline. Every number on the page, from the streak to the activity grid, is calculated from the same daily entries, so there is one source of truth.",
+          "It lives on its own subdomain next to my portfolio and shares its look: clean cards, a calm green accent and a bold headline.",
+        ],
+        decisions: [
+          {
+            title: "One entry, many views",
+            text: "Entries are written once. The calendar, activity grid, insights, timeline and PDF are all generated from them, so they can never disagree.",
+          },
+          {
+            title: "Streaks that motivate",
+            text: "The current streak sits in the header and the longest streak has its own card, which makes missing a day visible without being punishing.",
+          },
+          {
+            title: "A familiar grid",
+            text: "Shading days from light to dark green borrows a pattern developers already read at a glance, so no explanation is needed.",
+          },
+          {
+            title: "Portable by design",
+            text: "PDF export means the log can be saved, printed or attached to an application without needing the site.",
+          },
+        ],
+        stackLabel: "Built with",
+        stack: [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "Responsive layout",
+          "PDF export",
+          "Git & GitHub",
+        ],
+      },
+      hard: {
+        title: "Making a habit tool that does not nag.",
+        text: "The difficult part was deciding what to count. A streak that resets harshly feels like a penalty, while one that is too forgiving means nothing. Settling on clear rules for what counts as a logged day, then keeping the grid, the cards and the calendar all in agreement with those rules, took more care than drawing any of the screens.",
+      },
+      outcome: {
+        body: "DevLog is a young project, so the numbers describe what exists today rather than long-term use. It is the tool I wanted for my own learning, and the first of my projects built around a daily habit rather than a one-off product.",
+        stats: [
+          { value: "26", label: "Weeks in the grid" },
+          { value: "3", label: "Views: calendar, insights, timeline" },
+          { value: "PDF", label: "Export" },
+        ],
+      },
+      next: [
+        "Add tags so entries can be filtered by topic or project",
+        "Show weekly and monthly summaries in the insights view",
+        "Link entries to the commits and projects they relate to",
+      ],
+    },
+
     /* ---------- 07 · C Projects ---------- */
     {
       id: "c-projects",

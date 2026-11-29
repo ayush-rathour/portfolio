@@ -94,6 +94,7 @@
 
     <script src="js/loader.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/brands.js" defer></script>
     <script src="js/pages.js" defer></script>
 
     <!-- Structured data: who and what this site is -->
@@ -708,7 +709,7 @@
           <div class="work-more-head">
             <span class="mono-label">MORE WORK</span>
             <a class="text-link" href="page/projects.html">
-              See all 7 projects
+              See all 8 projects
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 class="lucide lucide-arrow-up-right"
@@ -781,6 +782,17 @@
                   <span>Logic, pointers and core fundamentals</span>
                 </span>
                 <span class="work-list-type">C</span>
+                <span class="work-list-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </li>
+            <li>
+              <a href="page/projects.html#case-devlog">
+                <span class="work-list-n">08</span>
+                <span class="work-list-title">
+                  <strong>DevLog</strong>
+                  <span>A log of my journey in development</span>
+                </span>
+                <span class="work-list-type">Web app</span>
                 <span class="work-list-arrow" aria-hidden="true">&#8599;</span>
               </a>
             </li>
@@ -1138,6 +1150,124 @@
         </div>
       </section>
 
+      <!-- ==================== BRANDS CAROUSEL ====================
+           Endless marquee of the organisations behind my certificates.
+           Logos are display only.
+           To add one: copy an <li> into the list below. js/brands.js
+           repeats them to build the endless loop. -->
+
+      <section
+        class="brands section"
+        id="brands"
+        aria-labelledby="brands-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LEARNING WITH &amp; CERTIFIED BY</p>
+            <h2 id="brands-title">Trusted <span>learning.</span></h2>
+            <p class="section-description">
+              Courses and workshops from these organisations I have learned
+              with. Certificates for them are available on my About page.
+            </p>
+          </div>
+        </div>
+
+        <div class="brands-marquee">
+          <div class="brands-track">
+            <ul class="brands-list">
+              <li class="brand" style="--h: 30px">
+                <div class="brand-tile">
+                  <img
+                    src="assets/brand-icons/nvidia.png"
+                    alt="NVIDIA"
+                    height="30"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </li>
+              <li class="brand" style="--h: 26px">
+                <div class="brand-tile">
+                  <img
+                    src="assets/brand-icons/google-cloud.png"
+                    alt="Google Cloud"
+                    height="26"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </li>
+              <li class="brand" style="--h: 30px">
+                <div class="brand-tile">
+                  <img
+                    src="assets/brand-icons/openai.png"
+                    alt="OpenAI"
+                    height="30"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </li>
+              <li class="brand" style="--h: 44px">
+                <div class="brand-tile">
+                  <img
+                    src="assets/brand-icons/be10x.png"
+                    alt="BE10X"
+                    height="44"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </li>
+              <li class="brand" style="--h: 38px">
+                <div class="brand-tile">
+                  <img
+                    src="assets/brand-icons/aws-academy.png"
+                    alt="AWS Academy"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </li>
+              <li class="brand" style="--h: 22px">
+                <div class="brand-tile">
+                  <img
+                    src="assets/brand-icons/nasscom.png"
+                    alt="NASSCOM"
+                    height="22"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </li>
+              <li class="brand" style="--h: 48px">
+                <div class="brand-tile">
+                  <img
+                    src="assets/brand-icons/futureskills-prime.png"
+                    alt="FutureSkills Prime"
+                    height="48"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </li>
+              <li class="brand" style="--h: 44px">
+                <div class="brand-tile">
+                  <img
+                    src="assets/brand-icons/meity.png"
+                    alt="MeitY"
+                    height="44"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== MILESTONES PREVIEW ==================== -->
 
       <section class="journey-section section" id="journey">
@@ -1235,7 +1365,8 @@
               <p>
                 Upgraded FinTrack, started learning Git and GitHub, made my
                 first GitHub commit in July 2026, began exploring C programming,
-                and launched NOVIQ, a digital resource store, in November.
+                and launched NOVIQ, a digital resource store, in November, along
+                with Link Space and DevLog. FinTrack also reached version 18.
               </p>
             </div>
           </article>
