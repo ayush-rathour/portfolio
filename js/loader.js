@@ -2,28 +2,31 @@
  * AR.dev — loader.js
  * Page loader and page transitions. Loaded first on every page.
  *
- * Three behaviours, one script:
+ * One loading engine, two presentations:
  *
- *   1. FIRST VISIT of a session: the full loader card. Every row in
- *      it is a task that finishes only when the real thing has loaded
- *      (web fonts, the images you can see on arrival, the GitHub data
- *      on the home page, and the page itself).
+ *   1. FIRST VISIT of a session: the full loader card.
+ *   2. LATER PAGES: a slim progress bar along the top edge, with the
+ *      page held behind the lime transition curtain (`pt-enter`, set
+ *      before first paint by the inline script in each <head>).
  *
- *   2. LATER PAGES: no card. A slim progress bar runs along the top
- *      edge and the page is revealed as soon as the type is ready.
- *      The decision is made before first paint by a tiny inline script
- *      in each page's <head>, which adds `loader-slim` to <html>, so
- *      the card never flashes.
+ * In both, the page is NOT revealed until everything it needs has
+ * really loaded:
  *
- *   3. PAGE TRANSITIONS: clicking an internal link wipes a lime
- *      curtain up over the page, then navigates. The next page opens
- *      under the same curtain (`pt-enter`, set in <head>) and lifts it.
+ *   - web fonts
+ *   - EVERY image on the page, including lazy ones and ones in hidden
+ *     tabs/dialogs (they are switched to eager and decoded), plus any
+ *     image a script adds while loading (MutationObserver + final sweep)
+ *   - the GitHub data on the home page
+ *   - the page itself (styles, scripts, layout)
  *
- * Progress is honest but never choppy: it is the smaller of "how much
- * has really loaded" (weighted per task) and an ease-out time curve,
- * smoothed with frame-rate independent easing. MAX_MS lifts the
- * overlay regardless, any error removes it, and without JavaScript it
- * is hidden by CSS.
+ * A failed image is retried (with backoff) before it counts as missing.
+ * Instead of one fixed cut-off, a stall watchdog gives up only when
+ * nothing has finished for STALL_MS; HARD_MS is the absolute limit.
+ * Whatever could not load is listed in the console.
+ *
+ * PAGE TRANSITIONS: clicking an internal link wipes a lime curtain up
+ * over the page, then navigates. The next page opens under the same
+ * curtain and lifts it once the gate above has passed.
  *
  * Page data that loads later (see initContributions in pages.js)
  * reports back with an "ardev:contrib-settled" event on document.
@@ -37,14 +40,17 @@
      SETTINGS
   ========================= */
 
-  const MIN_MS = 900; // the full loader stays at least this long
-  const MAX_MS = 15000; // and never blocks the page longer than this
-  const DATA_MAX_MS = 2500; // slow third-party data keeps loading after this
-  const HOLD_MS = 260; // pause on "Ready" before the overlay lifts
+  const MIN_MS_FULL = 900; // the full card stays at least this long
+  const MIN_MS_SLIM = 300; // the slim bar / curtain, at least this long
+  const STALL_MS = 12000; // give up when nothing has finished for this long
+  const HARD_MS = 45000; // absolute limit; keep below the CSS failsafes (50s)
+  const DATA_MAX_MS = 10000; // slow third-party data (matches the fetch timeout)
+  const IMG_RETRIES = 2; // extra attempts for an image that fails
+  const RETRY_MS = 500; // backoff base: 500ms, then 1000ms
+  const HOLD_MS = 260; // pause on "Ready" before the card lifts
   const EXIT_MS = 800; // keep in sync with .page-loader.is-leaving
   const CURTAIN_MS = 520; // keep in sync with .page-curtain
   const REVEAL_MS = 700; // keep in sync with html.pt-reveal
-  const SLIM_FONT_WAIT_MS = 700; // slim mode never waits longer than this
 
   const SEEN_KEY = "ardev:loader-seen"; // full loader already shown
   const PT_KEY = "ardev:transition"; // set by a link click; read in <head>
@@ -85,7 +91,8 @@
   // announces itself to the other scripts waits for it.
   function afterScripts(callback) {
     if (document.readyState === "complete") callback();
-    else document.addEventListener("DOMContentLoaded", callback, { once: true });
+    else
+      document.addEventListener("DOMContentLoaded", callback, { once: true });
   }
 
   /* =========================
@@ -142,7 +149,9 @@
     }
 
     // Files, not pages.
-    if (/\.(zip|apk|pdf|png|jpe?g|webp|gif|svg|mp4|txt|xml)$/i.test(url.pathname)) {
+    if (
+      /\.(zip|apk|pdf|png|jpe?g|webp|gif|svg|mp4|txt|xml)$/i.test(url.pathname)
+    ) {
       return false;
     }
 
@@ -189,108 +198,43 @@
 
   const root = document.getElementById("page-loader");
   const seen = Boolean(store.get(SEEN_KEY));
+  const slimClass = html.classList.contains("loader-slim");
 
-  if (html.classList.contains("loader-slim") || seen) {
-    startSlim();
-    return;
-  }
-
-  if (!root) {
-    afterScripts(liftEntrance);
-    return;
-  }
+  // Full card: first page of a visit that has the card markup.
+  // Everything else gets the slim bar. Both run the same gate.
+  const full = !slimClass && !seen && Boolean(root);
 
   try {
-    startFull();
+    startGate(full);
   } catch (error) {
     console.error("[AR.dev] loader failed", error);
     html.classList.remove("is-loading");
-    root.remove();
+    if (root) root.remove();
     liftEntrance();
   }
 
   /* =========================
-     SLIM MODE (every page after the first)
+     THE GATE
   ========================= */
 
-  function startSlim() {
-    html.classList.add("loader-slim");
-    if (root) root.remove();
-
-    const bar = document.createElement("div");
-    const fill = document.createElement("span");
-
-    bar.className = "page-progress";
-    bar.setAttribute("aria-hidden", "true");
-    bar.appendChild(fill);
-    document.body.appendChild(bar);
-
+  function startGate(full) {
     const t0 = performance.now();
-    let frameId = 0;
-    let done = false;
+    const minMs = full ? MIN_MS_FULL : MIN_MS_SLIM;
+    const page = (root && root.dataset.page) || document.title;
+    const live = full ? document.getElementById("page-loader-live") : null;
+    const mark = full ? root.querySelector(".page-loader-mark") : null;
+    const track = full ? root.querySelector(".pl-track") : null;
+    const percent = full ? root.querySelector(".pl-percent") : null;
 
-    const setBar = (value) => bar.style.setProperty("--p", value.toFixed(3));
+    if (!full && root) root.remove();
 
-    function tick(now) {
-      if (done) return;
-
-      // Eases toward 90% and waits there for the real load event.
-      setBar(Math.max(0.08, 0.9 * (1 - Math.exp(-(now - t0) / 600))));
-      frameId = window.requestAnimationFrame(tick);
-    }
-
-    function complete() {
-      if (done) return;
-
-      done = true;
-      window.cancelAnimationFrame(frameId);
-      setBar(1);
-
-      window.setTimeout(() => {
-        bar.classList.add("is-done");
-        window.setTimeout(() => bar.remove(), 350);
-      }, 160);
-    }
-
-    setBar(0.08);
-    frameId = window.requestAnimationFrame(tick);
-
-    if (document.readyState === "complete") complete();
-    else window.addEventListener("load", complete, { once: true });
-
-    window.setTimeout(complete, MAX_MS);
-
-    // Reveal as soon as the type is ready (or shortly after), not
-    // after every image: the page fills in under the bar.
-    afterScripts(() => {
-      const fontsReady =
-        document.fonts && document.fonts.ready
-          ? document.fonts.ready.catch(() => {})
-          : Promise.resolve();
-
-      Promise.race([
-        fontsReady,
-        new Promise((resolve) => window.setTimeout(resolve, SLIM_FONT_WAIT_MS)),
-      ]).then(() => {
-        liftEntrance();
-        document.dispatchEvent(new Event("ardev:loader-done"));
-      });
-    });
-  }
-
-  /* =========================
-     FULL MODE (first page of a visit)
-  ========================= */
-
-  function startFull() {
-    const t0 = performance.now();
-    const page = root.dataset.page || document.title;
-    const live = document.getElementById("page-loader-live");
-    const mark = root.querySelector(".page-loader-mark");
-    const track = root.querySelector(".pl-track");
-    const percent = root.querySelector(".pl-percent");
+    // Is the page hidden behind something (card or curtain)? Only then
+    // is it locked; otherwise (e.g. 404) just the bar runs.
+    const covered = full || html.classList.contains("pt-enter");
 
     let inerted = [];
+    let bar = null;
+    let barFill = null;
 
     function unlock() {
       html.classList.remove("is-loading");
@@ -299,39 +243,39 @@
       inerted = [];
     }
 
-    function removeLoader() {
-      unlock();
-      root.remove();
+    if (covered) {
+      html.classList.add("is-loading");
+
+      // Keyboard and screen-reader users shouldn't reach the page
+      // hiding behind the overlay.
+      inerted = Array.from(document.body.children).filter(
+        (element) =>
+          element !== root &&
+          !["SCRIPT", "NOSCRIPT", "STYLE"].includes(element.tagName) &&
+          !element.hasAttribute("inert"),
+      );
+
+      inerted.forEach((element) => element.setAttribute("inert", ""));
     }
 
-    // Restored from the back/forward cache: already loaded.
-    window.addEventListener("pageshow", (event) => {
-      if (event.persisted) removeLoader();
-    });
-
-    /* ---------- Lock the page while loading ---------- */
-
-    html.classList.add("is-loading");
-
-    // Keyboard and screen-reader users shouldn't reach the page hiding
-    // behind the overlay.
-    inerted = Array.from(document.body.children).filter(
-      (element) =>
-        element !== root &&
-        !["SCRIPT", "NOSCRIPT", "STYLE"].includes(element.tagName) &&
-        !element.hasAttribute("inert"),
-    );
-
-    inerted.forEach((element) => element.setAttribute("inert", ""));
-
-    if (live) live.textContent = `Loading the ${page} page`;
+    if (full) {
+      if (live) live.textContent = `Loading the ${page} page`;
+    } else {
+      bar = document.createElement("div");
+      barFill = document.createElement("span");
+      bar.className = "page-progress";
+      bar.setAttribute("aria-hidden", "true");
+      bar.appendChild(barFill);
+      document.body.appendChild(bar);
+    }
 
     /* ---------- Tasks ---------- */
 
     const tasks = [];
+    let lastProgress = t0; // last time anything finished (stall watchdog)
 
     function makeTask(key, total) {
-      const row = root.querySelector(`[data-task="${key}"]`);
+      const row = full ? root.querySelector(`[data-task="${key}"]`) : null;
 
       const task = {
         key,
@@ -344,10 +288,6 @@
         state: row ? row.querySelector(".pl-state") : null,
       };
 
-      if (task.name && row.dataset.label) {
-        task.name.textContent = row.dataset.label.replace("{n}", String(total));
-      }
-
       tasks.push(task);
       paintTask(task);
 
@@ -356,6 +296,13 @@
 
     function paintTask(task) {
       if (!task.row || !task.state) return;
+
+      if (task.name && task.row.dataset.label) {
+        task.name.textContent = task.row.dataset.label.replace(
+          "{n}",
+          String(task.total),
+        );
+      }
 
       const finished = task.done >= task.total;
       let text;
@@ -388,14 +335,16 @@
       if (!ok) task.failed += 1;
       if (note) task.note = note;
 
+      lastProgress = performance.now();
       paintTask(task);
     }
 
     const settled = () => tasks.every((task) => task.done >= task.total);
 
     // How much has really loaded, 0 to 1. Each task has a weight and
-    // contributes its own fraction, so the bar moves per image rather
-    // than jumping when a whole group finishes.
+    // contributes its own fraction, so the bar moves per image.
+    const WEIGHTS = { fonts: 1.5, images: 2.5, data: 1, page: 2 };
+
     function realProgress() {
       let done = 0;
       let total = 0;
@@ -403,14 +352,34 @@
       tasks.forEach((task) => {
         const weight = WEIGHTS[task.key] || 1;
 
-        done += weight * Math.min(1, task.done / task.total);
+        done += weight * (task.total ? Math.min(1, task.done / task.total) : 1);
         total += weight;
       });
 
       return total ? done / total : 1;
     }
 
-    // 1. Fonts
+    // Gives up on whatever is still pending, so the page can open.
+    function giveUp(reason) {
+      const pending = tasks.filter((task) => task.done < task.total);
+
+      if (!pending.length) return;
+
+      console.warn(`[AR.dev] loader gave up (${reason}):`, {
+        tasks: pending.map((task) => task.key),
+        images: missing,
+      });
+
+      pending.forEach((task) => {
+        task.failed += task.total - task.done;
+        task.done = task.total;
+        task.note = task.note || "Timed out";
+        paintTask(task);
+      });
+    }
+
+    /* ---------- 1. Fonts ---------- */
+
     const fonts = makeTask("fonts", 1);
 
     if (document.fonts && document.fonts.load) {
@@ -424,50 +393,139 @@
       advance(fonts);
     }
 
-    // 2. Images you see on arrival. Only those within roughly the first
-    //    screen and a half hold the loader; anything further down keeps
-    //    loading lazily afterwards, so the reveal is quick.
-    const viewport = window.innerHeight || 800;
+    /* ---------- 2. Every image ----------
+       Not just the first screen: lazy images are made eager, hidden
+       ones (dialogs, tabs) are included, and each is decoded so the
+       reveal doesn't stutter. A failed image is retried before it
+       counts as missing. */
 
-    const images = Array.from(document.images).filter((img) => {
-      if (root.contains(img)) return false;
+    let imageTask = null;
+    const watched = new WeakSet();
+    const missing = [];
 
-      const box = img.getBoundingClientRect();
+    function trackImage(img) {
+      if (watched.has(img)) return false;
+      if (root && root.contains(img)) return false;
+      if (!img.getAttribute("src") && !img.currentSrc) return false;
 
-      if (!box.width && !box.height) return false; // hidden (dialogs, tabs)
+      watched.add(img);
 
-      return box.top < viewport * 1.5 && box.bottom > -viewport * 0.5;
-    });
+      if (imageTask) {
+        imageTask.total += 1;
+        paintTask(imageTask);
+      } else {
+        imageTask = makeTask("images", 1);
+      }
 
-    if (images.length) {
-      const imageTask = makeTask("images", images.length);
+      lastProgress = performance.now();
 
-      images.forEach((img) => {
-        if (img.loading === "lazy") img.loading = "eager";
+      if (img.loading === "lazy") img.loading = "eager";
 
-        const loaded = () => {
-          // Decode now, so the reveal doesn't stutter on large images.
-          const finish = () => advance(imageTask, true);
+      watch(img, 0);
 
-          if (img.decode) img.decode().then(finish, finish);
-          else finish();
-        };
+      return true;
+    }
 
-        if (img.complete) {
-          if (img.naturalWidth > 0) loaded();
-          else advance(imageTask, false);
+    function watch(img, attempt) {
+      const cleanup = () => {
+        img.removeEventListener("load", onLoad);
+        img.removeEventListener("error", onError);
+      };
 
+      const onLoad = () => {
+        cleanup();
+
+        const finish = () => advance(imageTask, true);
+
+        if (img.decode) img.decode().then(finish, finish);
+        else finish();
+      };
+
+      const onError = () => {
+        cleanup();
+
+        if (attempt < IMG_RETRIES) {
+          window.setTimeout(
+            () => retry(img, attempt + 1),
+            RETRY_MS * (attempt + 1),
+          );
           return;
         }
 
-        img.addEventListener("load", loaded, { once: true });
-        img.addEventListener("error", () => advance(imageTask, false), {
-          once: true,
-        });
-      });
+        missing.push(img.currentSrc || img.src);
+        advance(imageTask, false);
+      };
+
+      img.addEventListener("load", onLoad);
+      img.addEventListener("error", onError);
+
+      if (img.complete) {
+        const isSvg = /\.svg(\?|$)/i.test(img.currentSrc || img.src);
+
+        if (img.naturalWidth > 0 || isSvg) onLoad();
+        else if (img.getAttribute("src")) onError();
+      }
     }
 
-    // 3. Page data (home page: GitHub contributions)
+    function retry(img, attempt) {
+      if (finished) return;
+
+      const original = img.currentSrc || img.src;
+
+      watch(img, attempt);
+
+      if (img.hasAttribute("srcset")) img.removeAttribute("srcset");
+
+      try {
+        const url = new URL(original, window.location.href);
+
+        if (url.protocol === "http:" || url.protocol === "https:") {
+          // Bypass a cached failure.
+          url.searchParams.set("_r", String(attempt));
+          img.src = url.href;
+          return;
+        }
+      } catch {
+        // Fall through to the plain reload below.
+      }
+
+      img.src = "";
+      img.src = original;
+    }
+
+    function sweepImages() {
+      let added = 0;
+
+      Array.from(document.images).forEach((img) => {
+        if (trackImage(img)) added += 1;
+      });
+
+      return added;
+    }
+
+    sweepImages();
+
+    // Images that scripts add while the gate is open (case studies,
+    // certificates, ...).
+    const observer =
+      "MutationObserver" in window
+        ? new MutationObserver((records) => {
+            records.forEach((record) => {
+              record.addedNodes.forEach((node) => {
+                if (node.nodeType !== 1) return;
+
+                if (node.tagName === "IMG") trackImage(node);
+                else node.querySelectorAll("img").forEach(trackImage);
+              });
+            });
+          })
+        : null;
+
+    if (observer)
+      observer.observe(document.body, { childList: true, subtree: true });
+
+    /* ---------- 3. Page data (home page: GitHub contributions) ---------- */
+
     if (document.getElementById("contrib")) {
       const data = makeTask("data", 1);
 
@@ -477,15 +535,16 @@
         { once: true },
       );
 
-      // Third-party data shouldn't hold the whole page: after
-      // DATA_MAX_MS the page opens and the data fills in when it arrives.
+      // Third-party data can't hold the page forever. If it hasn't
+      // answered by now it's reported honestly as unavailable.
       window.setTimeout(
-        () => advance(data, true, "Finishing in background"),
+        () => advance(data, false, "Unavailable right now"),
         DATA_MAX_MS,
       );
     }
 
-    // 4. The page itself: styles, scripts and layout
+    /* ---------- 4. The page itself: styles, scripts, layout ---------- */
+
     const pageTask = makeTask("page", 1);
 
     if (document.readyState === "complete") {
@@ -495,9 +554,11 @@
     }
 
     // A row whose task doesn't exist on this page is removed.
-    Array.from(root.querySelectorAll("[data-task]")).forEach((row) => {
-      if (!tasks.some((task) => task.row === row)) row.remove();
-    });
+    if (full) {
+      Array.from(root.querySelectorAll("[data-task]")).forEach((row) => {
+        if (!tasks.some((task) => task.row === row)) row.remove();
+      });
+    }
 
     /* ---------- Progress ---------- */
 
@@ -510,15 +571,19 @@
     function paint(value) {
       const whole = Math.round(value * 100);
 
-      if (mark) mark.style.setProperty("--p", value.toFixed(4));
+      if (full) {
+        if (mark) mark.style.setProperty("--p", value.toFixed(4));
 
-      if (track) {
-        track.style.setProperty("--p", value.toFixed(4));
+        if (track) {
+          track.style.setProperty("--p", value.toFixed(4));
 
-        if (whole !== lastWhole) track.setAttribute("aria-valuenow", whole);
+          if (whole !== lastWhole) track.setAttribute("aria-valuenow", whole);
+        }
+
+        if (percent && whole !== lastWhole) percent.textContent = `${whole}%`;
+      } else if (bar) {
+        bar.style.setProperty("--p", Math.max(0.04, value).toFixed(3));
       }
-
-      if (percent && whole !== lastWhole) percent.textContent = `${whole}%`;
 
       lastWhole = whole;
     }
@@ -526,7 +591,7 @@
     function frame(now) {
       const dt = Math.min(64, now - last);
       const elapsed = now - t0;
-      const t = Math.min(1, elapsed / MIN_MS);
+      const t = Math.min(1, elapsed / minMs);
 
       last = now;
 
@@ -534,18 +599,28 @@
       const byTime = 1 - Math.pow(1 - t, 3);
       const target = Math.min(realProgress(), byTime);
 
-      // Frame-rate independent smoothing.
-      shown += (target - shown) * (1 - Math.exp(-dt / 110));
+      // Frame-rate independent smoothing. The shown value never goes
+      // backwards, even when late images add to the total.
+      if (target > shown) {
+        shown += (target - shown) * (1 - Math.exp(-dt / 110));
 
-      if (target - shown < 0.0015) shown = target;
+        if (target - shown < 0.0015) shown = target;
+      }
 
       paint(shown);
 
-      const ready = shown >= 1 && settled() && elapsed >= MIN_MS;
+      // Watchdogs: nothing has finished for too long, or the hard limit.
+      if (!settled()) {
+        if (elapsed >= HARD_MS) giveUp("hard limit");
+        else if (now - lastProgress >= STALL_MS) giveUp("stalled");
+      }
 
-      if (ready || elapsed >= MAX_MS) {
-        finish();
-        return;
+      if (settled() && shown >= 1 && elapsed >= minMs) {
+        // Last chance: anything still untracked (added late)?
+        if (document.readyState === "complete" && sweepImages() === 0) {
+          finish();
+          return;
+        }
       }
 
       frameId = window.requestAnimationFrame(frame);
@@ -575,36 +650,68 @@
       }
     }
 
-    function leave() {
-      // Later pages get the slim bar instead of this card.
+    function teardown() {
+      finished = true;
+      window.cancelAnimationFrame(frameId);
+      if (observer) observer.disconnect();
+    }
+
+    function open() {
+      // Later pages get the slim bar instead of the card.
       store.set(SEEN_KEY, "1");
 
       unlock();
+
+      // Layout is final now (all images decoded), so the #hash target
+      // is where it will stay.
       scrollToHash();
+      liftEntrance();
 
       // Lets pages.js move focus to a #hash target now that the page
       // is no longer inert.
       document.dispatchEvent(new Event("ardev:loader-done"));
-
-      root.classList.add("is-leaving");
-
-      window.setTimeout(removeLoader, EXIT_MS);
     }
 
     function finish() {
       if (finished) return;
 
-      finished = true;
-      window.cancelAnimationFrame(frameId);
+      teardown();
 
-      // Reached by the safety limit: show everything as done.
+      // Reached by the safety limits: show everything as done.
       paint(1);
-      root.classList.add("is-complete");
 
-      if (live) live.textContent = `The ${page} page is ready`;
+      if (missing.length) {
+        console.warn("[AR.dev] these images could not be loaded:", missing);
+      }
 
-      window.setTimeout(leave, HOLD_MS);
+      if (full) {
+        root.classList.add("is-complete");
+
+        if (live) live.textContent = `The ${page} page is ready`;
+
+        window.setTimeout(() => {
+          open();
+          root.classList.add("is-leaving");
+          window.setTimeout(() => root.remove(), EXIT_MS);
+        }, HOLD_MS);
+      } else {
+        window.setTimeout(() => {
+          open();
+          bar.classList.add("is-done");
+          window.setTimeout(() => bar.remove(), 350);
+        }, 160);
+      }
     }
+
+    // Restored from the back/forward cache: already loaded.
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+
+      teardown();
+      unlock();
+      if (root) root.remove();
+      if (bar) bar.remove();
+    });
 
     paint(0);
     frameId = window.requestAnimationFrame(frame);

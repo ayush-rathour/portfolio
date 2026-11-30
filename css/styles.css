@@ -3002,7 +3002,8 @@ body:not(.contact-page) .contact-cta h2 span {
      next to a short list of what the page contains.
    - Later pages: the card is skipped (html.loader-slim, set before
      first paint by a tiny script in <head>) and a slim bar runs
-     along the top edge.
+     along the top edge. The page stays behind the lime curtain
+     (html.pt-enter) until every asset has loaded.
    - Between pages: a lime curtain wipes up over the old page
      (.page-curtain) and lifts off the new one (html.pt-enter).
 
@@ -3037,7 +3038,7 @@ html.loader-slim .page-loader {
     ),
     var(--color-bg);
   color: var(--color-ink);
-  animation: page-loader-failsafe 0s linear 20s forwards;
+  animation: page-loader-failsafe 0s linear 50s forwards;
 }
 
 @keyframes page-loader-failsafe {
@@ -3484,7 +3485,7 @@ html.pt-enter::after {
   position: fixed;
   z-index: 10002;
   pointer-events: none;
-  animation: pt-failsafe 0s linear 5s forwards;
+  animation: pt-failsafe 0s linear 50s forwards;
 }
 
 html.pt-enter::before {
@@ -3519,10 +3520,25 @@ html.pt-enter.pt-reveal::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.pt-enter::before,
-  html.pt-enter::after,
+  /* The leaving curtain is never used (loader.js skips it), but the
+     arriving one still holds the page until it has fully loaded: it
+     just fades instead of sliding. */
   .page-curtain {
     display: none;
+  }
+
+  html.pt-enter::after {
+    display: none;
+  }
+
+  html.pt-enter::before {
+    transition: opacity 200ms ease;
+  }
+
+  html.pt-enter.pt-reveal::before {
+    border-radius: 0;
+    opacity: 0;
+    transform: none;
   }
 }
 

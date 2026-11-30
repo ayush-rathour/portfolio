@@ -1,11 +1,15 @@
 /**
  * AR.dev — certificates.js
- * Resilient certificate carousel.
+ * Endless certificate carousel (original layout, now loops forever).
  *
- * - Keeps every certificate in the document.
- * - Supports touch/trackpad scrolling, arrows, dots and keyboard navigation.
+ * - The 8 slides are written once in about.html. This script adds a full
+ *   copy before and after them, so after the last certificate comes the
+ *   first one again, sliding in the same direction (and the same going back).
+ * - Whenever a slide settles on a copy, the track silently jumps to the
+ *   matching real slide, so the loop never ends and never visibly rewinds.
+ * - Touch/trackpad scrolling, arrows, dots and keyboard navigation work.
  * - Autoplay pauses for hover, focus, touch, hidden tabs and reduced motion.
- * - Supports grouped document views and full-size preview dialog.
+ * - Grouped document views and the full-size preview dialog still work.
  */
 
 (() => {
@@ -18,9 +22,10 @@
     const track = root.querySelector("[data-cert-track]");
     if (!track) return;
 
-    const slides = Array.from(track.querySelectorAll(".cert-slide"));
+    const originals = Array.from(track.querySelectorAll(".cert-slide"));
+    if (!originals.length) return;
 
-    if (!slides.length) return;
+    const total = originals.length;
 
     const dotsWrap = root.querySelector("[data-cert-dots]");
     const count = root.querySelector("[data-cert-count]");
@@ -32,253 +37,266 @@
     const dialog =
       root.querySelector("[data-cert-dialog]") ||
       document.querySelector("[data-cert-dialog]");
-
     const dialogImg = dialog?.querySelector("[data-cert-dialog-img]");
-
     const closeDialog = dialog?.querySelector("[data-cert-close]");
 
     const INTERVAL = 5000;
-
     const pad = (number) => String(number).padStart(2, "0");
 
-    let index = 0;
+    // ----- Build the endless track: [copy][real slides][copy] -----
+    const makeCopy = (slide) => {
+      const clone = slide.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.setAttribute("inert", "");
+      return clone;
+    };
+
+    const before = originals.map(makeCopy);
+    const after = originals.map(makeCopy);
+    before.forEach((clone) => track.insertBefore(clone, originals[0]));
+    after.forEach((clone) => track.appendChild(clone));
+
+    const all = [...before, ...originals, ...after];
+
+    // Index inside `all`. Real slides live at total … 2*total-1.
+    let index = total;
     let timer = 0;
-    let animationFrame = 0;
+    let settleTimer = 0;
     let paused = false;
     let inView = false;
+    let viewTimers = [];
+    let cycleSlide = index % total;
 
     let userWantsPlay = !window.matchMedia("(prefers-reduced-motion: reduce)")
       .matches;
 
-    let viewTimers = [];
-    let cycleSlide = 0;
+    const logical = (i) => ((i % total) + total) % total;
 
-    // Certificate document groups
-    const groups = slides.map((slide) => ({
-      main: slide.querySelector("[data-cert-main]"),
-      buttons: Array.from(slide.querySelectorAll(".cert-views button")),
-      current: 0,
-    }));
-
-    // Build navigation dots
+    // ----- Dots -----
     const dots = dotsWrap
-      ? slides.map((slide, i) => {
+      ? originals.map((slide, i) => {
           const dot = document.createElement("button");
-
           dot.type = "button";
           dot.setAttribute("role", "tab");
-          dot.setAttribute(
-            "aria-label",
-            `Certificate ${i + 1} of ${slides.length}`,
-          );
-
+          dot.setAttribute("aria-label", `Certificate ${i + 1} of ${total}`);
           dot.addEventListener("click", () => {
-            goTo(i);
+            goTo(total + i);
             restart();
           });
-
           dotsWrap.appendChild(dot);
-
           return dot;
         })
       : [];
 
-    // Update controls
     const render = () => {
-      dots.forEach((dot, i) => {
-        dot.setAttribute("aria-selected", String(i === index));
+      const current = logical(index);
 
-        dot.setAttribute("aria-current", i === index ? "true" : "false");
+      dots.forEach((dot, i) => {
+        dot.setAttribute("aria-selected", String(i === current));
+        dot.setAttribute("aria-current", i === current ? "true" : "false");
       });
 
       if (count) {
-        count.textContent = `${pad(index + 1)} / ${pad(slides.length)}`;
-      }
-
-      if (prev) {
-        prev.disabled = index === 0;
-      }
-
-      if (next) {
-        next.disabled = index === slides.length - 1;
+        count.textContent = `${pad(current + 1)} / ${pad(total)}`;
       }
     };
 
-    // Navigate to a certificate
+    // ----- Positioning -----
+    const leftOf = (i) => all[i].offsetLeft - all[0].offsetLeft;
+
     const goTo = (requestedIndex, behavior = "smooth") => {
-      index = Math.max(0, Math.min(slides.length - 1, requestedIndex));
-
-      const left = slides[index].offsetLeft - slides[0].offsetLeft;
-
-      track.scrollTo({
-        left,
-        behavior,
-      });
-
+      index = Math.max(0, Math.min(all.length - 1, requestedIndex));
+      track.scrollTo({ left: leftOf(index), behavior });
       render();
     };
 
-    // Detect the currently visible certificate
-    const findNearestSlide = () => {
-      const scrollPosition = track.scrollLeft;
-
-      return slides.reduce((best, slide, i) => {
-        const distance = Math.abs(
-          slide.offsetLeft - slides[0].offsetLeft - scrollPosition,
-        );
-
-        const bestDistance = Math.abs(
-          slides[best].offsetLeft - slides[0].offsetLeft - scrollPosition,
-        );
-
-        return distance < bestDistance ? i : best;
-      }, 0);
+    // Silent jump from a copy to the matching real slide
+    const jumpTo = (i) => {
+      track.style.scrollSnapType = "none";
+      track.scrollTo({ left: leftOf(i), behavior: "instant" });
+      index = i;
+      window.requestAnimationFrame(() => {
+        track.style.scrollSnapType = "";
+      });
     };
 
-    // Track manual scrolling
+    const normalize = () => {
+      if (index < total || index >= total * 2) {
+        jumpTo(total + logical(index));
+        render();
+      }
+    };
+
+    const findNearestSlide = () => {
+      const position = track.scrollLeft;
+      return all.reduce(
+        (best, slide, i) =>
+          Math.abs(leftOf(i) - position) < Math.abs(leftOf(best) - position)
+            ? i
+            : best,
+        0,
+      );
+    };
+
+    // Track scrolling (touch, trackpad, arrows, autoplay)
     track.addEventListener(
       "scroll",
       () => {
-        window.cancelAnimationFrame(animationFrame);
+        const nearest = findNearestSlide();
 
-        animationFrame = window.requestAnimationFrame(() => {
-          const nearest = findNearestSlide();
+        if (nearest !== index) {
+          index = nearest;
+          render();
+          restart();
+        }
 
-          if (nearest !== index) {
-            index = nearest;
-            render();
-            restart();
-          }
-        });
+        // Once movement stops, hop back into the real set of slides
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(normalize, 140);
       },
       { passive: true },
     );
 
-    // Previous button
     prev?.addEventListener("click", () => {
+      normalize();
       goTo(index - 1);
       restart();
     });
 
-    // Next button
     next?.addEventListener("click", () => {
+      normalize();
       goTo(index + 1);
       restart();
     });
 
-    // Keyboard navigation
     track.addEventListener("keydown", (event) => {
       if (event.key === "ArrowRight") {
         event.preventDefault();
+        normalize();
         goTo(index + 1);
         restart();
       }
 
       if (event.key === "ArrowLeft") {
         event.preventDefault();
+        normalize();
         goTo(index - 1);
         restart();
       }
     });
 
-    // Switch between certificate and badge documents
-    const setView = (group, view) => {
-      const button = group.buttons[view];
+    // ----- Document views (certificate / scorecard / badge) -----
+    const current = originals.map(() => 0);
 
-      if (!button || !group.main) return;
+    // Applies to the real slide and its two copies so they never disagree
+    const setView = (slideNumber, view) => {
+      [0, 1, 2].forEach((set) => {
+        const slide = all[set * total + slideNumber];
+        const main = slide.querySelector("[data-cert-main]");
+        const buttons = Array.from(
+          slide.querySelectorAll(".cert-views button"),
+        );
+        const button = buttons[view];
+        if (!button || !main) return;
 
-      group.current = view;
+        main.src = button.dataset.src;
+        main.alt = button.dataset.alt || main.alt;
 
-      group.main.src = button.dataset.src;
-      group.main.alt = button.dataset.alt || group.main.alt;
-
-      group.buttons.forEach((other) => {
-        const active = other === button;
-
-        other.classList.toggle("is-active", active);
-
-        other.setAttribute("aria-pressed", String(active));
-      });
-    };
-
-    // Manual document switching
-    groups.forEach((group) => {
-      group.buttons.forEach((button, view) => {
-        button.addEventListener("click", () => {
-          setView(group, view);
-          restart();
+        buttons.forEach((other) => {
+          const active = other === button;
+          other.classList.toggle("is-active", active);
+          other.setAttribute("aria-pressed", String(active));
         });
       });
-    });
 
-    // Stop autoplay timers
-    const stopTimer = () => {
-      window.clearTimeout(timer);
-
-      viewTimers.forEach((id) => {
-        window.clearTimeout(id);
-      });
-
-      viewTimers = [];
-
-      if (progress) {
-        progress.classList.remove("is-running");
-      }
+      current[slideNumber] = view;
     };
 
-    // Restart autoplay
+    // Delegated, so the copies work too
+    track.addEventListener("click", (event) => {
+      const viewButton = event.target.closest(".cert-views button");
+
+      if (viewButton) {
+        const slide = viewButton.closest(".cert-slide");
+        const slideNumber = logical(all.indexOf(slide));
+        const view = Array.from(
+          slide.querySelectorAll(".cert-views button"),
+        ).indexOf(viewButton);
+
+        setView(slideNumber, view);
+        restart();
+        return;
+      }
+
+      const zoom = event.target.closest("[data-cert-zoom]");
+      if (!zoom) return;
+
+      const img = zoom.querySelector("img");
+      if (!img) return;
+
+      if (dialog && dialogImg && typeof dialog.showModal === "function") {
+        dialogImg.src = img.currentSrc || img.src;
+        dialogImg.alt = img.alt;
+        dialog.showModal();
+        setPaused(true);
+      } else {
+        window.open(img.currentSrc || img.src, "_blank", "noopener");
+      }
+    });
+
+    // ----- Autoplay (always forward, forever) -----
+    const stopTimer = () => {
+      window.clearTimeout(timer);
+      viewTimers.forEach((id) => window.clearTimeout(id));
+      viewTimers = [];
+      if (progress) progress.classList.remove("is-running");
+    };
+
     const restart = () => {
       stopTimer();
 
-      if (cycleSlide !== index) {
-        setView(groups[cycleSlide], 0);
-        cycleSlide = index;
+      const here = logical(index);
+
+      if (cycleSlide !== here) {
+        setView(cycleSlide, 0);
+        cycleSlide = here;
       }
 
-      if (!userWantsPlay || paused || !inView || slides.length < 2) {
-        return;
-      }
+      if (!userWantsPlay || paused || !inView || total < 2) return;
 
       if (progress) {
         void progress.offsetWidth;
         progress.classList.add("is-running");
       }
 
-      const group = groups[index];
-      const total = group.buttons.length;
+      const views =
+        originals[here].querySelectorAll(".cert-views button").length;
 
-      // Automatically switch grouped documents
-      for (let view = group.current + 1; view < total; view++) {
+      for (let view = current[here] + 1; view < views; view++) {
         viewTimers.push(
           window.setTimeout(
-            () => setView(group, view),
-            (INTERVAL * view) / total,
+            () => setView(here, view),
+            (INTERVAL * view) / views,
           ),
         );
       }
 
-      // Move to the next certificate
       timer = window.setTimeout(() => {
-        goTo(index === slides.length - 1 ? 0 : index + 1);
-
+        normalize();
+        goTo(index + 1);
         restart();
       }, INTERVAL);
     };
 
-    // Temporary autoplay pause
     const setPaused = (value) => {
       if (paused === value) return;
-
       paused = value;
       restart();
     };
 
-    // Play/pause button
     const paintToggle = () => {
       if (!toggle) return;
-
       toggle.setAttribute("aria-pressed", String(!userWantsPlay));
-
       toggle.setAttribute(
         "aria-label",
         userWantsPlay
@@ -289,118 +307,66 @@
 
     toggle?.addEventListener("click", () => {
       userWantsPlay = !userWantsPlay;
-
       paintToggle();
       restart();
     });
 
-    // Pause on hover and focus
-    root.addEventListener("mouseenter", () => {
-      setPaused(true);
-    });
-
-    root.addEventListener("mouseleave", () => {
-      setPaused(false);
-    });
-
-    root.addEventListener("focusin", () => {
-      setPaused(true);
-    });
-
+    root.addEventListener("mouseenter", () => setPaused(true));
+    root.addEventListener("mouseleave", () => setPaused(false));
+    root.addEventListener("focusin", () => setPaused(true));
     root.addEventListener("focusout", (event) => {
-      if (!root.contains(event.relatedTarget)) {
-        setPaused(false);
-      }
+      if (!root.contains(event.relatedTarget)) setPaused(false);
     });
 
-    // Pause while interacting with touch
     root.addEventListener("touchstart", () => setPaused(true), {
       passive: true,
     });
-
     root.addEventListener(
       "touchend",
       () => {
-        window.setTimeout(() => {
-          setPaused(false);
-        }, 2500);
+        window.setTimeout(() => setPaused(false), 2500);
       },
       { passive: true },
     );
 
-    // Pause when browser tab is hidden
     document.addEventListener("visibilitychange", () => {
       setPaused(document.hidden);
     });
 
-    // Start autoplay when carousel enters viewport
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
         (entries) => {
           inView = Boolean(entries[0]?.isIntersecting);
-
           restart();
         },
         { threshold: 0.15 },
       );
-
       observer.observe(root);
     } else {
       inView = true;
     }
 
-    // Full-size certificate preview
-    root.querySelectorAll("[data-cert-zoom]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const img = button.querySelector("img");
-
-        if (!img) return;
-
-        if (dialog && dialogImg && typeof dialog.showModal === "function") {
-          dialogImg.src = img.currentSrc || img.src;
-
-          dialogImg.alt = img.alt;
-
-          dialog.showModal();
-          setPaused(true);
-        } else {
-          window.open(img.currentSrc || img.src, "_blank", "noopener");
-        }
-      });
-    });
-
-    // Close preview dialog
     if (dialog && closeDialog) {
-      dialog.addEventListener("close", () => {
-        setPaused(false);
-      });
-
-      closeDialog.addEventListener("click", () => {
-        dialog.close();
-      });
-
+      dialog.addEventListener("close", () => setPaused(false));
+      closeDialog.addEventListener("click", () => dialog.close());
       dialog.addEventListener("click", (event) => {
-        if (event.target === dialog) {
-          dialog.close();
-        }
+        if (event.target === dialog) dialog.close();
       });
     }
 
-    // Recalculate position on resize
     window.addEventListener("resize", () => {
       goTo(index, "auto");
     });
 
-    // Initialize carousel
+    // ----- Start on the first real slide -----
     root.style.setProperty("--cert-interval", `${INTERVAL}ms`);
 
     render();
     paintToggle();
-    goTo(0, "auto");
+    goTo(total, "auto");
     restart();
   };
 
-  // Safely initialize after the DOM is ready
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init, { once: true });
   } else {
