@@ -22,9 +22,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>
-      Projects | AR.dev
-    </title>
+    <title>Projects | AR.dev</title>
     <meta
       name="description"
       content="Case studies by Ayush Rathour: the FinTrack finance PWA, the NOVIQ resource store, the Link Space hub, the DevLog developer journal, a paid artist portfolio, a portfolio refresh, plus Python and C projects."
@@ -412,11 +410,18 @@
             solve useful problems.
           </p>
         </div>
-        <div class="projects-hero-note" aria-label="Project overview">
+        <aside class="projects-hero-note" aria-label="Project overview">
           <span class="mono-label">THE COLLECTION</span>
-          <strong>Web apps, client work, and code experiments.</strong>
-          <span class="projects-hero-index">AR.DEV / WORK INDEX</span>
-        </div>
+          <div class="projects-summary-number">08</div>
+          <p>projects, from web apps to code experiments</p>
+          <div class="projects-summary-bottom">
+            <span>LIVE</span>
+            <strong>04 projects</strong>
+            <span class="summary-divider" aria-hidden="true"></span>
+            <span>ARCHIVED</span>
+            <strong>02 projects</strong>
+          </div>
+        </aside>
       </section>
 
       <section
@@ -431,9 +436,9 @@
             <h2 id="projects-heading">Built, tested, <span>learned.</span></h2>
             <p class="section-description">
               From a personal finance app and a digital resource store to a link
-              hub and smaller programming utilities, every card opens a full
-              case study covering why it exists, how it works and how it was
-              built.
+              hub and smaller programming utilities, every project is here at a
+              glance. Open any case study to see why it exists, how it works and
+              how it was built.
             </p>
           </div>
           <span class="projects-count"
@@ -441,31 +446,34 @@
           >
         </div>
 
-        <div class="project-grid projects-grid">
-          <!-- 01 / FinTrack -->
-          <article class="project-card project-card-featured">
-            <div class="project-card-top">
-              <span class="project-index">01 / WEB APP</span>
-              <span class="project-status">LIVE · PWA</span>
+        <!-- Gallery: every project is on the page at once. The first and last
+             cards are wide features; the six between sit in a grid that
+             steps 3 -> 2 -> 1 columns as the screen narrows. -->
+        <div class="project-gallery" id="project-gallery">
+          <article class="project-card pg-card pg-card--feature" id="project-1">
+            <div class="pg-visual">
+              <a
+                class="project-image-link"
+                href="https://fintrack.ayushrathour.site/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="Open live app &#8599;"
+                aria-label="Open FinTrack live web app"
+              >
+                <img
+                  class="project-image project-image-fintrack"
+                  src="../assets/Project_Images/fintrack_img.webp"
+                  alt="FinTrack project preview"
+                  loading="lazy"
+                  width="1200"
+                  height="800"
+                />
+              </a>
+              <div class="project-card-top">
+                <span class="project-index">01 / WEB APP</span>
+                <span class="project-status">LIVE · PWA</span>
+              </div>
             </div>
-
-            <a
-              class="project-image-link"
-              href="https://fintrack.ayushrathour.site/"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cta="Open live app &#8599;"
-              aria-label="Open FinTrack live web app"
-            >
-              <img
-                class="project-image project-image-fintrack"
-                src="../assets/Project_Images/fintrack_img.webp"
-                alt="FinTrack project preview"
-                loading="lazy"
-                width="1200"
-                height="800"
-              />
-            </a>
 
             <div class="project-card-content">
               <p class="project-category">Personal finance · Privacy-first</p>
@@ -563,32 +571,30 @@
             </div>
           </article>
 
-          <!-- 02 / NOVIQ -->
-          <article
-            class="project-card project-card-featured project-card-reverse"
-          >
-            <div class="project-card-top">
-              <span class="project-index">02 / PRODUCT</span>
-              <span class="project-status">LIVE · STOREFRONT</span>
+          <article class="project-card pg-card" id="project-2">
+            <div class="pg-visual">
+              <a
+                class="project-image-link"
+                href="https://noviq.ayushrathour.site/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="Open live site &#8599;"
+                aria-label="Open the NOVIQ website"
+              >
+                <img
+                  class="project-image project-image-noviq"
+                  src="../assets/Project_Images/noviq_img.webp"
+                  alt="NOVIQ home page: Learn. Build. Create. with floating resource cards"
+                  loading="lazy"
+                  width="1200"
+                  height="800"
+                />
+              </a>
+              <div class="project-card-top">
+                <span class="project-index">02 / PRODUCT</span>
+                <span class="project-status">LIVE · STOREFRONT</span>
+              </div>
             </div>
-
-            <a
-              class="project-image-link"
-              href="https://noviq.ayushrathour.site/"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cta="Open live site &#8599;"
-              aria-label="Open the NOVIQ website"
-            >
-              <img
-                class="project-image project-image-noviq"
-                src="../assets/Project_Images/noviq_img.webp"
-                alt="NOVIQ home page: Learn. Build. Create. with floating resource cards"
-                loading="lazy"
-                width="1200"
-                height="800"
-              />
-            </a>
 
             <div class="project-card-content">
               <p class="project-category">Digital products · Made in India</p>
@@ -687,30 +693,30 @@
             </div>
           </article>
 
-          <!-- 03 / Link Space -->
-          <article class="project-card">
-            <div class="project-card-top">
-              <span class="project-index">03 / PERSONAL LINKS</span>
-              <span class="project-status">LIVE · LINK HUB</span>
+          <article class="project-card pg-card" id="project-3">
+            <div class="pg-visual">
+              <a
+                class="project-image-link"
+                href="https://links.ayushrathour.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="Open Link Space &#8599;"
+                aria-label="Open Link Space"
+              >
+                <img
+                  class="project-image"
+                  src="../assets/Project_Images/link_space_img.webp"
+                  alt="Link Space personal link hub preview"
+                  loading="lazy"
+                  width="1200"
+                  height="800"
+                />
+              </a>
+              <div class="project-card-top">
+                <span class="project-index">03 / PERSONAL LINKS</span>
+                <span class="project-status">LIVE · LINK HUB</span>
+              </div>
             </div>
-
-            <a
-              class="project-image-link"
-              href="https://links.ayushrathour.site"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cta="Open Link Space &#8599;"
-              aria-label="Open Link Space"
-            >
-              <img
-                class="project-image"
-                src="../assets/Project_Images/link_space_img.webp"
-                alt="Link Space personal link hub preview"
-                loading="lazy"
-                width="1200"
-                height="800"
-              />
-            </a>
 
             <div class="project-card-content">
               <p class="project-category">Personal presence · Web</p>
@@ -722,13 +728,11 @@
                 work, connect with me, or follow what I'm building next, you'll
                 find it all here.
               </p>
-
               <ul class="project-tags" aria-label="Topics">
                 <li>Personal</li>
                 <li>Portfolio</li>
                 <li>Links</li>
               </ul>
-
               <div class="project-links">
                 <button
                   class="case-open"
@@ -785,22 +789,24 @@
             </div>
           </article>
 
-          <!-- 04 / Varun's Artist Portfolio -->
-          <article class="project-card">
-            <div class="project-card-top">
-              <span class="project-index">04 / CLIENT WORK</span>
-              <span class="project-status">PAID · ARCHIVED</span>
+          <article class="project-card pg-card" id="project-4">
+            <div class="pg-visual">
+              <div class="project-image-wrap">
+                <img
+                  class="project-image"
+                  src="../assets/Project_Images/varun_ptf.webp"
+                  alt="Preview of Varun's artist portfolio"
+                  loading="lazy"
+                  width="1200"
+                  height="800"
+                />
+              </div>
+              <div class="project-card-top">
+                <span class="project-index">04 / CLIENT WORK</span>
+                <span class="project-status">PAID · ARCHIVED</span>
+              </div>
             </div>
-            <div class="project-image-wrap">
-              <img
-                class="project-image"
-                src="../assets/Project_Images/varun_ptf.webp"
-                alt="Preview of Varun's artist portfolio"
-                loading="lazy"
-                width="1200"
-                height="800"
-              />
-            </div>
+
             <div class="project-card-content">
               <p class="project-category">Collaboration · UI/UX</p>
               <h3>Varun's Artist Portfolio</h3>
@@ -847,22 +853,24 @@
             </div>
           </article>
 
-          <!-- 05 / Shaurya's Developer Portfolio -->
-          <article class="project-card">
-            <div class="project-card-top">
-              <span class="project-index">05 / COLLABORATION</span>
-              <span class="project-status">ARCHIVED</span>
+          <article class="project-card pg-card" id="project-5">
+            <div class="pg-visual">
+              <div class="project-image-wrap">
+                <img
+                  class="project-image"
+                  src="../assets/Project_Images/shaurya_ptf.webp"
+                  alt="Preview of Shaurya's developer portfolio"
+                  loading="lazy"
+                  width="1200"
+                  height="800"
+                />
+              </div>
+              <div class="project-card-top">
+                <span class="project-index">05 / COLLABORATION</span>
+                <span class="project-status">ARCHIVED</span>
+              </div>
             </div>
-            <div class="project-image-wrap">
-              <img
-                class="project-image"
-                src="../assets/Project_Images/shaurya_ptf.webp"
-                alt="Preview of Shaurya's developer portfolio"
-                loading="lazy"
-                width="1200"
-                height="800"
-              />
-            </div>
+
             <div class="project-card-content">
               <p class="project-category">Web design · Collaboration</p>
               <h3>Shaurya's Developer Portfolio</h3>
@@ -909,22 +917,24 @@
             </div>
           </article>
 
-          <!-- 06 / Python Utilities collection -->
-          <article class="project-card">
-            <div class="project-card-top">
-              <span class="project-index">06 / PYTHON</span>
-              <span class="project-status">CLI TOOLS</span>
+          <article class="project-card pg-card" id="project-6">
+            <div class="pg-visual">
+              <div class="project-image-wrap">
+                <img
+                  class="project-image"
+                  src="../assets/Project_Images/python_img.webp"
+                  alt="Python Utilities collection preview"
+                  loading="lazy"
+                  width="1200"
+                  height="800"
+                />
+              </div>
+              <div class="project-card-top">
+                <span class="project-index">06 / PYTHON</span>
+                <span class="project-status">CLI TOOLS</span>
+              </div>
             </div>
-            <div class="project-image-wrap">
-              <img
-                class="project-image"
-                src="../assets/Project_Images/python_img.webp"
-                alt="Python Utilities collection preview"
-                loading="lazy"
-                width="1200"
-                height="800"
-              />
-            </div>
+
             <div class="project-card-content">
               <p class="project-category">Automation · Everyday tools</p>
               <h3>Python Utilities</h3>
@@ -994,22 +1004,24 @@
             </div>
           </article>
 
-          <!-- 07 / C Projects collection -->
-          <article class="project-card">
-            <div class="project-card-top">
-              <span class="project-index">07 / C PROGRAMMING</span>
-              <span class="project-status">FOUNDATIONS</span>
+          <article class="project-card pg-card" id="project-7">
+            <div class="pg-visual">
+              <div class="project-image-wrap">
+                <img
+                  class="project-image"
+                  src="../assets/Project_Images/c_programming_img.webp"
+                  alt="C Projects collection preview"
+                  loading="lazy"
+                  width="1200"
+                  height="800"
+                />
+              </div>
+              <div class="project-card-top">
+                <span class="project-index">07 / C PROGRAMMING</span>
+                <span class="project-status">FOUNDATIONS</span>
+              </div>
             </div>
-            <div class="project-image-wrap">
-              <img
-                class="project-image"
-                src="../assets/Project_Images/c_programming_img.webp"
-                alt="C Projects collection preview"
-                loading="lazy"
-                width="1200"
-                height="800"
-              />
-            </div>
+
             <div class="project-card-content">
               <p class="project-category">Core programming · Logic</p>
               <h3>C Projects</h3>
@@ -1079,30 +1091,33 @@
             </div>
           </article>
 
-          <!-- 08 / DevLog -->
-          <article class="project-card">
-            <div class="project-card-top">
-              <span class="project-index">08 / WEB APP</span>
-              <span class="project-status">LIVE · DAILY LOG</span>
+          <article
+            class="project-card pg-card pg-card--feature pg-card--flip"
+            id="project-8"
+          >
+            <div class="pg-visual">
+              <a
+                class="project-image-link"
+                href="https://devlog.ayushrathour.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="Open DevLog &#8599;"
+                aria-label="Open DevLog"
+              >
+                <img
+                  class="project-image"
+                  src="../assets/Project_Images/devlog_img.webp"
+                  alt="DevLog home page: Building. Learning. Documenting. with a weekly view and a 26-week activity grid"
+                  loading="lazy"
+                  width="1200"
+                  height="800"
+                />
+              </a>
+              <div class="project-card-top">
+                <span class="project-index">08 / WEB APP</span>
+                <span class="project-status">LIVE · DAILY LOG</span>
+              </div>
             </div>
-
-            <a
-              class="project-image-link"
-              href="https://devlog.ayushrathour.site"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cta="Open DevLog &#8599;"
-              aria-label="Open DevLog"
-            >
-              <img
-                class="project-image"
-                src="../assets/Project_Images/devlog_img.webp"
-                alt="DevLog home page: Building. Learning. Documenting. with a weekly view and a 26-week activity grid"
-                loading="lazy"
-                width="1200"
-                height="800"
-              />
-            </a>
 
             <div class="project-card-content">
               <p class="project-category">Developer journal · Web</p>
@@ -1113,7 +1128,6 @@
                 activity grid, streaks, insights and a timeline, and export the
                 whole log as a PDF.
               </p>
-
               <ul class="project-tags" aria-label="Topics">
                 <li>Daily log</li>
                 <li>Streaks</li>

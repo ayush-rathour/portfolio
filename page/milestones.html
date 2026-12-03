@@ -336,11 +336,13 @@
             id="year-2022"
             aria-labelledby="year-2022-title"
           >
-            <div class="milestone-year-marker">
-              <span class="milestone-year-dot" aria-hidden="true"></span>
+            <header class="milestone-year-marker">
               <h3 id="year-2022-title">2022</h3>
-              <span class="milestone-year-caption">The beginning</span>
-            </div>
+              <p class="milestone-year-meta">
+                <span class="milestone-year-caption">The beginning</span>
+                <span class="milestone-year-count">01 milestone</span>
+              </p>
+            </header>
 
             <article class="milestone-card">
               <div class="milestone-card-index">
@@ -392,13 +394,15 @@
             id="year-2023"
             aria-labelledby="year-2023-title"
           >
-            <div class="milestone-year-marker">
-              <span class="milestone-year-dot" aria-hidden="true"></span>
+            <header class="milestone-year-marker">
               <h3 id="year-2023-title">2023</h3>
-              <span class="milestone-year-caption"
-                >From learning to shipping</span
-              >
-            </div>
+              <p class="milestone-year-meta">
+                <span class="milestone-year-caption"
+                  >From learning to shipping</span
+                >
+                <span class="milestone-year-count">01 milestone</span>
+              </p>
+            </header>
 
             <article class="milestone-card">
               <div class="milestone-card-index">
@@ -448,11 +452,13 @@
             id="year-2024"
             aria-labelledby="year-2024-title"
           >
-            <div class="milestone-year-marker">
-              <span class="milestone-year-dot" aria-hidden="true"></span>
+            <header class="milestone-year-marker">
               <h3 id="year-2024-title">2024</h3>
-              <span class="milestone-year-caption">Beyond the browser</span>
-            </div>
+              <p class="milestone-year-meta">
+                <span class="milestone-year-caption">Beyond the browser</span>
+                <span class="milestone-year-count">03 milestones</span>
+              </p>
+            </header>
 
             <article class="milestone-card">
               <div class="milestone-card-index">
@@ -537,7 +543,9 @@
               ></span>
             </article>
 
-            <article class="milestone-card milestone-card-featured">
+            <article
+              class="milestone-card milestone-card-featured milestone-card-wide"
+            >
               <div class="milestone-card-index">
                 05 <span>/ FIRST APP</span>
               </div>
@@ -613,13 +621,15 @@
             id="year-2025"
             aria-labelledby="year-2025-title"
           >
-            <div class="milestone-year-marker">
-              <span class="milestone-year-dot" aria-hidden="true"></span>
+            <header class="milestone-year-marker">
               <h3 id="year-2025-title">2025</h3>
-              <span class="milestone-year-caption"
-                >Tools and real-world work</span
-              >
-            </div>
+              <p class="milestone-year-meta">
+                <span class="milestone-year-caption"
+                  >Tools and real-world work</span
+                >
+                <span class="milestone-year-count">02 milestones</span>
+              </p>
+            </header>
 
             <article class="milestone-card">
               <div class="milestone-card-index">
@@ -641,7 +651,7 @@
                 <ul class="milestone-tags" aria-label="Topics">
                   <li>Python</li>
                   <li>CLI tools</li>
-                  <li>5+ utilities</li>
+                  <li>14 programs</li>
                 </ul>
               </div>
               <span class="milestone-card-symbol" aria-hidden="true"
@@ -720,13 +730,15 @@
             id="year-2026"
             aria-labelledby="year-2026-title"
           >
-            <div class="milestone-year-marker">
-              <span class="milestone-year-dot" aria-hidden="true"></span>
+            <header class="milestone-year-marker">
               <h3 id="year-2026-title">2026</h3>
-              <span class="milestone-year-caption"
-                >Refinement and foundations</span
-              >
-            </div>
+              <p class="milestone-year-meta">
+                <span class="milestone-year-caption"
+                  >Refinement and foundations</span
+                >
+                <span class="milestone-year-count">08 milestones</span>
+              </p>
+            </header>
 
             <article class="milestone-card">
               <div class="milestone-card-index">08 <span>/ REVAMP</span></div>
@@ -902,7 +914,9 @@
               ></span>
             </article>
 
-            <article class="milestone-card milestone-card-featured">
+            <article
+              class="milestone-card milestone-card-featured milestone-card-wide"
+            >
               <div class="milestone-card-index">
                 12 <span>/ MAJOR UPGRADE</span>
               </div>
@@ -970,7 +984,9 @@
               ></span>
             </article>
 
-            <article class="milestone-card milestone-card-featured">
+            <article
+              class="milestone-card milestone-card-featured milestone-card-wide"
+            >
               <div class="milestone-card-index">
                 13 <span>/ NEW PRODUCT</span>
               </div>
@@ -1269,5 +1285,47 @@
         <p>Built with curiosity.</p>
       </div>
     </footer>
+    <script>
+      /* Year nav: mark the year you are reading. The links work without it. */
+      (function () {
+        var nav = document.querySelector(".milestone-year-nav");
+        if (!nav || !("IntersectionObserver" in window)) return;
+        var links = Array.prototype.slice.call(
+          nav.querySelectorAll("a[href^='#year-']"),
+        );
+        var map = {};
+        links.forEach(function (a) {
+          map[a.getAttribute("href").slice(1)] = a;
+        });
+
+        function mark(id) {
+          links.forEach(function (a) {
+            var on = a === map[id];
+            if (on) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
+          });
+          var cur = map[id];
+          if (cur && nav.scrollWidth > nav.clientWidth) {
+            nav.scrollTo({
+              left: cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2,
+              behavior: "smooth",
+            });
+          }
+        }
+
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) mark(e.target.id);
+            });
+          },
+          { rootMargin: "-30% 0px -60% 0px" },
+        );
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      })();
+    </script>
   </body>
 </html>
