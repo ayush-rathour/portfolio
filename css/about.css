@@ -381,6 +381,8 @@
 
 .cert-zoom {
   display: block;
+  justify-self: center;
+  max-width: 100%;
   padding: 0;
   overflow: hidden;
   cursor: zoom-in;
@@ -394,11 +396,15 @@
   outline-offset: 3px;
 }
 
+/* The frame hugs each certificate, so portrait, square and landscape
+   images no longer get empty side bars. */
 .cert-zoom img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
-  aspect-ratio: 1600 / 1132;
+  min-height: 260px;
+  max-height: clamp(280px, 52vh, 460px);
   object-fit: contain;
   transition: transform 400ms ease;
 }
