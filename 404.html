@@ -796,7 +796,7 @@
   </head>
 
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">Skip the small talk</a>
 
     <header class="site-header">
       <div class="header-inner">
@@ -807,7 +807,7 @@
 
         <div class="header-note">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>Still finding my way</span>
+          <span>Not my best moment</span>
         </div>
       </div>
     </header>
@@ -817,7 +817,7 @@
         <section class="error-copy" aria-labelledby="error-title">
           <p class="eyebrow">
             <span class="eyebrow-line" aria-hidden="true"></span>
-            Error 404 · Lost in the interface
+            Error 404 · Well, this is embarrassing
           </p>
 
           <h1 class="error-title" id="error-title">
@@ -827,25 +827,24 @@
           </h1>
 
           <p class="error-description">
-            The page you're looking for isn't here. It may have moved, changed
-            its address, or never existed in the first place.
-            <strong>Let's get you back on track.</strong>
+            The page you wanted isn't here. It may have moved, changed its address, or never existed. I'd like to say it's your fault, but honestly it could be mine.
+            <strong>Let's pretend this never happened.</strong>
           </p>
 
           <div class="error-actions">
             <a class="button button-primary" href="/">
-              Back to homepage
+              Take me home
               <span class="button-arrow" aria-hidden="true">↗</span>
             </a>
 
             <a class="button button-secondary" href="/page/projects.html">
-              Explore projects
+              Show me projects instead
               <span class="button-arrow" aria-hidden="true">→</span>
             </a>
           </div>
 
           <p class="terminal-hint" id="term-hint">
-            Psst, the terminal on this page really works. Click it and type
+            Psst. The terminal on this page actually works. Click it and type
             <kbd>help</kbd>.
           </p>
         </section>
@@ -906,7 +905,7 @@
     <section class="explore-section" aria-labelledby="explore-heading">
       <div class="explore-inner">
         <h2 class="explore-heading" id="explore-heading">
-          Or take another route
+          Or pick another way out
         </h2>
 
         <nav class="explore-links" aria-label="Portfolio sections">
@@ -923,10 +922,10 @@
     <footer class="site-footer">
       <div class="footer-inner">
         <p class="footer-copy">
-          © <span id="current-year">2026</span> AR.dev. Back to building.
+          © 2024 - <span id="current-year">2026</span> AR.dev · Ayush Rathour
         </p>
 
-        <p class="footer-code">404 / ROUTE NOT FOUND</p>
+        <p class="footer-code">404 / PAGE NOT FOUND (AND NOT FOR LACK OF LOOKING)</p>
       </div>
     </footer>
 
@@ -1096,17 +1095,17 @@
           [
             "help          list the commands",
             "ls            list the pages",
-            "projects      my projects, with case studies",
-            "skills        what I work with",
-            "about         who is behind AR.dev",
-            "milestones    the journey so far",
-            "contact       ways to reach me",
+            "projects      my projects, with way too many words",
+            "skills        what I can (mostly) do",
+            "about         the human behind AR.dev",
+            "milestones    the saga so far",
+            "contact       ways to bother me",
             "open <page>   go to a page, e.g. open about",
             "home          back to the homepage",
-            "clear         clear the terminal",
+            "clear         pretend nothing happened",
           ].forEach((text) => line(text));
 
-          line("There are a couple of hidden ones too. Try some.", "is-muted");
+          line("There are a couple of hidden ones too. Go on, be nosy.", "is-muted");
         };
 
         COMMANDS.ls = () => {
@@ -1135,7 +1134,7 @@
 
         COMMANDS.skills = () => {
           line("HTML · CSS · JavaScript · Python · C · Git & GitHub");
-          line("Learning right now: C pointers and memory.", "is-muted");
+          line("Learning right now: C pointers and memory. Send help.", "is-muted");
           line([
             "More: ",
             { text: "/page/skills.html", href: "/page/skills.html" },
@@ -1143,8 +1142,8 @@
         };
 
         COMMANDS.about = () => {
-          line("Ayush Rathour. Student developer and UI designer.");
-          line("Curiosity first, code later. Started on a phone in 2022.");
+          line("Ayush Rathour. Student developer, UI designer, chai enthusiast.");
+          line("Curiosity first, code later. Started on a phone in 2022. Thumbs of steel.");
           line([
             "Read more: ",
             { text: "/page/about.html", href: "/page/about.html" },
@@ -1152,11 +1151,11 @@
         };
 
         COMMANDS.milestones = () => {
-          line("2022  started coding on a phone (HTML + CSS)");
+          line("2022  started coding on a phone (HTML + CSS). Why.");
           line("2023  first full website");
           line("2024  moved to a laptop, learned Python, launched FinTrack");
-          line("2025  first paid client project");
-          line("2026  Git & GitHub, first commit, started C");
+          line("2025  first paid client project (!!!)");
+          line("2026  Git & GitHub, first commit, started C (regretting nothing)");
           line([
             "Full timeline: ",
             { text: "/page/milestones.html", href: "/page/milestones.html" },
@@ -1164,7 +1163,7 @@
         };
 
         COMMANDS.contact = () => {
-          line("Open to internships, open source and individual projects.");
+          line("Open to internships, open source and solo projects. Be nice, I'm new.");
           line([
             "email     ",
             { text: LINKS.email, href: `mailto:${LINKS.email}` },
@@ -1187,16 +1186,16 @@
           line([{ text: LINKS.email, href: `mailto:${LINKS.email}` }]);
 
         COMMANDS.whoami = () =>
-          line("ayush: student developer, builder by habit");
+          line("ayush: student developer, accidental builder");
 
         COMMANDS.pwd = () => line(window.location.pathname || "/");
 
         COMMANDS.date = () => line(new Date().toLocaleString());
 
         COMMANDS["404"] = () => {
-          line("404 means the server understood you, but there is nothing at");
+          line("404 means the server heard you, nodded politely and found nothing at");
           line([window.location.pathname || "/", ""]);
-          line("Typos, moved pages and old links are the usual suspects.");
+          line("Typos, moved pages and old links are the usual suspects. Rarely the butler.");
         };
 
         COMMANDS.echo = (args) => line(args.join(" ") || "\u00a0");
@@ -1225,7 +1224,7 @@
         };
 
         COMMANDS["hire-me"] = () => {
-          line("Great choice. Let's talk:");
+          line("Great choice. Say hi:");
           line([
             "email  ",
             { text: LINKS.email, href: `mailto:${LINKS.email}` },
@@ -1278,7 +1277,7 @@
             command(args);
           } else {
             line(
-              `${name}: command not found. Type help for a list of commands.`,
+              `${name}: command not found. Bold guess, though. Type help for a list of commands.`,
               "is-error",
             );
           }
@@ -1437,7 +1436,7 @@
           ]);
         }
 
-        boot("Type help to see what I can do.", "is-muted");
+        boot("Type help to see what I can do. It's not much, but it's honest.", "is-muted");
       })();
     </script>
   </body>

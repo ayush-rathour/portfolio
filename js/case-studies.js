@@ -28,7 +28,7 @@
       title: "FinTrack",
       tagline: "Privacy-first expense tracker",
       status: "Live · PWA",
-      lead: "An expense tracker that runs entirely in your browser. Record your spending, search and filter it instantly, understand it through charts and insights, and keep every byte on your own device.",
+      lead: "An expense tracker that lives entirely in your browser. Log your spending, search it instantly, make sense of it with charts and insights, and keep every byte on your own device. Your snack budget stays between you and your phone.",
       meta: [
         ["Role", "Designer & developer"],
         ["Timeline", "Oct 2024 - present"],
@@ -55,10 +55,10 @@
         },
       ],
       why: {
-        title: "Money apps ask for a lot.|FinTrack asks for nothing.",
+        title: "Money apps want everything.|FinTrack wants nothing.",
         body: [
-          "Most expense apps follow the same pattern: create an account, sync to a cloud, put up with ads or upsells. For something as personal as money, that is a lot to hand over just to log a coffee.",
-          "FinTrack started from a simpler idea. Tracking your spending should be quick, easy to understand and private. There is no sign-up, no backend and no analytics, and your data never leaves your device unless you choose to export it.",
+          "Most expense apps work the same way: make an account, sync to a cloud, tolerate the ads and upsells. That's a lot of trust to hand over just to log a coffee.",
+          "FinTrack started from a simpler idea: tracking spending should be quick, clear and private. No sign-up, no backend, no analytics, and your data never leaves your device unless you export it. I couldn't leak your data even if I wanted to, which is the point.",
         ],
         points: [
           "Log an expense in seconds",
@@ -138,10 +138,10 @@
       },
       hard: {
         title: "Search and filtering that stays accurate.",
-        text: "It began as a simple text box. Making it accurate and dependable on a large history was the hard part. Search had to match description, amount, formatted date and category, work together with sorting and the category filter, and stay fast as the data grew. I debounced the input and used keyed list diffing, so results update without flicker even when the list is long.",
+        text: "It began as a humble text box. Making it accurate and dependable on a huge history was the hard part, and it humbled me a little. Search had to match description, amount, formatted date and category, work together with sorting and the category filter, and stay fast as the data grew. I debounced the input and used keyed list diffing, so results update without flicker even when the list is long.",
       },
       outcome: {
-        body: "FinTrack is the project I am proudest of: a complete app, from design to security to offline support, built without a framework.",
+        body: "FinTrack is the project I'm proudest of: a complete app, from design to security to offline support, built without a framework. Yes, on purpose. No, I'm not sorry.",
         stats: [
           { value: "v18.0", label: "Current version" },
           { value: "6", label: "Insight cards" },
@@ -164,7 +164,7 @@
       title: "NOVIQ",
       tagline: "A digital resource store, made in India",
       status: "Live · Storefront",
-      lead: "A store for learners and builders: visual guides, cheat sheets, workbooks, Notion templates and starter kits, with a free library, a blog of explainers and an assistant that answers questions from the catalogue itself.",
+      lead: "A store for learners and builders: visual guides, cheat sheets, workbooks, Notion templates and starter kits, with a free library, a blog and an assistant that answers questions straight from the catalogue. Shopping, but nerdier.",
       meta: [
         ["Role", "Designer & developer"],
         ["Timeline", "Nov 2026 - present"],
@@ -186,10 +186,10 @@
         },
       ],
       why: {
-        title: "Good resources exist.|Clear ones are rarer.",
+        title: "Good resources exist.|Clear ones are rare.",
         body: [
-          "After learning HTML, CSS, Git, Python and C in the open, I wanted to turn what I had learned into resources other beginners could use. Too many study materials hide the basics: who the material is for, what level it assumes and what you actually get.",
-          "NOVIQ puts those answers first. Every resource states its audience, level, formats, contents and prerequisites before anything else, and the whole store is built around one rule: if a resource does not help you do something, it does not ship.",
+          "After learning HTML, CSS, Git, Python and C in public, I wanted to turn it into resources other beginners could actually use. Too many study materials hide the basics: who it's for, what level it assumes and what you even get.",
+          "NOVIQ puts those answers first. Every resource states its audience, level, formats, contents and prerequisites up front, and the whole store follows one rule: if it doesn't help you do something, it doesn't ship.",
         ],
         points: [
           "Audience, level, formats and contents stated up front",
@@ -268,10 +268,10 @@
       },
       hard: {
         title: "Teaching a search box to understand questions.",
-        text: "The assistant had to make sense of plain questions such as a cheap Python workbook for beginners without any AI service behind it. It needed a ranked index that weights a title above a description, drops filler words, copes with plurals and synonyms such as js for JavaScript, and recognises filters like free, beginner and category. Getting it to answer sensibly, and to say so honestly when nothing matches, took the most iteration.",
+        text: "The assistant had to understand plain questions like a cheap Python workbook for beginners, with no AI service behind it. Just logic and stubbornness. It needed a ranked index that weights a title above a description, drops filler words, copes with plurals and synonyms such as js for JavaScript, and recognises filters like free, beginner and category. Getting it to answer sensibly, and to say so honestly when nothing matches, took the most iteration.",
       },
       outcome: {
-        body: "NOVIQ went from first commit to a complete storefront in a week. It is a young project, so the numbers below describe what exists today rather than traction. It is also the first product I have designed, written and shipped end to end as a store, not just as an app.",
+        body: "NOVIQ went from first commit to a full storefront in a week. It's a young project, so the numbers below describe what exists today, not traction. It's also the first product I've designed, written and shipped end to end as a store, not just an app.",
         stats: [
           { value: "14", label: "Resources" },
           { value: "8", label: "Blog notes" },
@@ -293,7 +293,7 @@
       title: "Link Space",
       tagline: "One link for everything I make",
       status: "Live · Link hub",
-      lead: "A single page that gathers my portfolio, projects and social profiles in one place, so anyone who asks where to find my work gets one short link instead of a list.",
+      lead: "One page that gathers my portfolio, projects and socials, so when someone asks where to find my stuff I send one short link instead of a novel.",
       meta: [
         ["Role", "Designer & developer"],
         ["Type", "Personal link hub"],
@@ -311,10 +311,10 @@
         },
       ],
       why: {
-        title: "My work lives in many places.|Sharing it should not.",
+        title: "My work lives in many places.|Sharing it shouldn't.",
         body: [
-          "Over time my work spread across a portfolio, a finance app, a resource store, GitHub and a few social profiles. Every time someone asked where to find it, I ended up pasting a handful of separate links.",
-          "Link Space replaces that list with one address. It is a small, fast page whose only job is to point people to the right place, whether they are a recruiter, a collaborator or a friend.",
+          "Over time my work spread across a portfolio, a finance app, a resource store, GitHub and a few social profiles. Every time someone asked where to find it, I pasted a small avalanche of links.",
+          "Link Space replaces that list with one address. It's a small, fast page whose only job is to point people the right way, whether they're a recruiter, a collaborator or a friend.",
         ],
         points: [
           "One short link to share anywhere",
@@ -382,10 +382,10 @@
       },
       hard: {
         title: "Deciding what to leave out.",
-        text: "With a page this small, the difficult part was restraint. It is tempting to add every profile, project and achievement, but a link hub that tries to show everything stops being a shortcut. Choosing the few links that matter most, grouping them clearly and keeping the page quick to scan took more thought than building it.",
+        text: "With a page this small, the hard part was restraint. It's tempting to add every profile, project and achievement, but a link hub that shows everything stops being a shortcut. Saying no is a skill, apparently. Choosing the few links that matter most, grouping them clearly and keeping the page quick to scan took more thought than building it.",
       },
       outcome: {
-        body: "Link Space is a small project with a clear job: one address that opens the rest of my work. It also made me practise a skill that matters in bigger projects, which is deciding what a page is for and then saying no to everything else.",
+        body: "Link Space is a small project with a clear job: one address that opens the rest of my work. It also made me practise a skill that matters in bigger projects: deciding what a page is for, then saying no to everything else.",
         stats: [
           { value: "1", label: "Link to share" },
           { value: "Live", label: "Status" },
@@ -406,7 +406,7 @@
       title: "Varun's Artist Portfolio",
       tagline: "A shop window for his sketches",
       status: "Paid · Archived",
-      lead: "A platform where Varun could showcase his sketch artwork and collect orders. My first paid project, built with Shaurya and launched in seven days.",
+      lead: "A place where Varun could show off his sketch art and take orders. My first paid project, built with Shaurya and launched in seven days. Yes, seven.",
       meta: [
         ["Role", "UI/UX & navigation"],
         ["Timeline", "7 days to first launch"],
@@ -419,7 +419,7 @@
       },
       links: [],
       why: {
-        title: "An artist needs a shop window,|not just a gallery.",
+        title: "An artist needs a shop window,|not just a wall of pictures.",
         body: [
           "Varun works with sketch art and needed one place to show it and to collect orders. Visitors arrive to look at the work first, so everything else, including ordering, has to feel like a natural next step instead of something in the way.",
           "A page full of artwork is also heavy. It had to load quickly and work comfortably on phones as well as laptops.",
@@ -486,10 +486,10 @@
       },
       hard: {
         title: "Loading all the art quickly.",
-        text: "A portfolio of artwork is a lot of images. Getting all of them to load in less time, inside a seven-day schedule and with limited tools, was the hardest part of the project, and the one that most affected how the site felt to use.",
+        text: "A portfolio of artwork means a lot of images. Getting them all to load quickly, inside a seven-day schedule and with limited tools, was the hardest part, and the one that most changed how the site felt. Nobody likes a spinner.",
       },
       outcome: {
-        body: "The site launched within a week, and the client was happy with it. It has since been archived, so there is no live link, but the preview on the Projects page shows how it looked.",
+        body: "The site launched within a week and the client was happy. It's since been archived, so no live link, but the preview on the Projects page shows how it looked. It was good, I swear.",
         stats: [
           { value: "7 days", label: "To first launch" },
           { value: "1st", label: "Paid client project" },
@@ -510,7 +510,7 @@
       title: "Shaurya's Developer Portfolio",
       tagline: "Responsive, refined and smoother",
       status: "Archived",
-      lead: "A refinement of an existing developer portfolio: a stronger responsive layout, a better UI/UX and scroll-triggered transitions for a smoother browsing experience.",
+      lead: "A glow-up for an existing developer portfolio: stronger responsive layout, better UI/UX and scroll-triggered transitions for a smoother ride.",
       meta: [
         ["Role", "UI/UX & responsiveness"],
         ["Focus", "Responsive layout, transitions"],
@@ -589,10 +589,10 @@
       },
       hard: {
         title: "Making it responsive.",
-        text: "Getting the layout to behave properly across different screen sizes was the hardest part of this project, and the part that most improved the final result.",
+        text: "Making the layout behave on every screen size was the hardest part, and also the part that improved the result most. Responsive design: never fun, always worth it.",
       },
       outcome: {
-        body: "The portfolio shipped with a stronger responsive layout, a cleaner interface and smoother transitions. The site is now archived, so there is no live link.",
+        body: "The portfolio shipped with a stronger responsive layout, a cleaner interface and smoother transitions. It's now archived, so there's no live link, just my word and a preview.",
         stats: [
           { value: "Responsive", label: "Main improvement" },
           { value: "UI/UX", label: "Refinement focus" },
@@ -612,7 +612,7 @@
       title: "Python Utilities",
       tagline: "Mini projects for everyday problems",
       status: "CLI tools",
-      lead: "A collection of beginner-friendly command-line projects written while learning Python, from a calculator and converters to ATM, ticket-booking and billing systems.",
+      lead: "A pile of beginner-friendly command-line projects from my Python days, from a calculator and converters to ATM, ticket-booking and billing systems. No buttons. Only vibes and input().",
       meta: [
         ["Role", "Author"],
         ["Started", "June 2024"],
@@ -696,7 +696,7 @@
         text: "A calculator is easy to make work once. The harder part is making it behave sensibly with unexpected input and present results clearly, and keeping that discipline as the programs grew from simple tools into larger systems.",
       },
       outcome: {
-        body: "The collection gave me a solid foundation in Python logic and a habit of finishing small programs properly before moving on to bigger ones.",
+        body: "The collection gave me solid Python fundamentals and a habit of finishing small programs properly before starting bigger ones. Finishing things: underrated.",
         stats: [
           { value: "14", label: "Programs in the repo" },
           { value: "Python 3", label: "Language" },
@@ -717,7 +717,7 @@
       title: "DevLog",
       tagline: "A log of my journey in development",
       status: "Live · Daily log",
-      lead: "A daily journal for my development work. I log what I built and learned each day, and DevLog turns those entries into a calendar, an activity grid, streaks, insights and a timeline I can look back on or export as a PDF.",
+      lead: "A daily journal for my dev work. I log what I built and learned each day, and DevLog turns it into a calendar, an activity grid, streaks, insights and a timeline I can look back on or export as a PDF. Accountability, but with charts.",
       meta: [
         ["Role", "Designer & developer"],
         ["Timeline", "Nov 2026 - present"],
@@ -735,9 +735,9 @@
         },
       ],
       why: {
-        title: "Progress is easy to forget.|A log makes it visible.",
+        title: "Progress is easy to forget.|A log makes it obvious.",
         body: [
-          "While learning in the open, I kept finishing small things and then losing track of them: a bug fixed, a concept that finally clicked, a feature shipped. Weeks later it was hard to say what I had actually done.",
+          "While learning in public I kept finishing small things and forgetting them: a bug fixed, a concept that finally clicked, a feature shipped. Weeks later I couldn't say what I'd actually done. Embarrassing.",
           "DevLog gives those small wins a home. One short entry a day builds a record I can scroll back through, and the habit of writing it keeps me consistent.",
         ],
         points: [
@@ -814,10 +814,10 @@
       },
       hard: {
         title: "Making a habit tool that does not nag.",
-        text: "The difficult part was deciding what to count. A streak that resets harshly feels like a penalty, while one that is too forgiving means nothing. Settling on clear rules for what counts as a logged day, then keeping the grid, the cards and the calendar all in agreement with those rules, took more care than drawing any of the screens.",
+        text: "The hard part was deciding what counts. A streak that resets harshly feels like a punishment, and one that's too forgiving means nothing. Streak design is weirdly philosophical. Settling on clear rules for what counts as a logged day, then keeping the grid, the cards and the calendar all in agreement with those rules, took more care than drawing any of the screens.",
       },
       outcome: {
-        body: "DevLog is a young project, so the numbers describe what exists today rather than long-term use. It is the tool I wanted for my own learning, and the first of my projects built around a daily habit rather than a one-off product.",
+        body: "DevLog is young, so the numbers describe what exists today, not long-term use. It's the tool I wanted for my own learning, and my first project built around a daily habit instead of a one-off product.",
         stats: [
           { value: "26", label: "Weeks in the grid" },
           { value: "3", label: "Views: calendar, insights, timeline" },
@@ -838,7 +838,7 @@
       title: "C Projects",
       tagline: "Fundamentals, written from scratch",
       status: "Foundations",
-      lead: "A growing collection of console programs written while learning C: an airline ticket booking system, an ATM banking system and a movie ticket booking system.",
+      lead: "A growing pile of console programs from my C adventures: an airline ticket booking system, an ATM banking system and a movie ticket booking system. Yes, I love booking things.",
       meta: [
         ["Role", "Author"],
         ["Started", "August 2026"],
@@ -856,9 +856,9 @@
         },
       ],
       why: {
-        title: "Frameworks hide a lot.|C hides almost nothing.",
+        title: "Frameworks hide a lot.|C hides nothing.",
         body: [
-          "Most of my earlier work sits on top of tools that handle memory and structure for me. In August 2026, alongside my first year of Computer Science and Engineering, I went back to C to understand what is happening underneath.",
+          "Most of my earlier work sits on tools that handle memory and structure for me. In August 2026, alongside my first year of Computer Science and Engineering, I went back to C to see what's actually happening underneath. Spoiler: a lot.",
           "C makes you deal with logic and, later, memory directly. Learning it deliberately is an investment in every other language I will use.",
         ],
         points: [
@@ -920,10 +920,10 @@
       },
       hard: {
         title: "The hard part is still ahead.",
-        text: "At this level the programs feel comfortable. The genuine challenge begins with pointers and memory management, which I am learning now and which will shape the next programs in the collection.",
+        text: "At this level things feel comfortable. The real challenge starts with pointers and memory management, which I'm learning now and which will shape the next programs. Wish me luck. And a debugger.",
       },
       outcome: {
-        body: "This is a young collection and an honest start. It already shows the habit I care about most: going back to fundamentals on purpose.",
+        body: "A young collection and an honest start. It already shows the habit I care about most: going back to fundamentals on purpose, even when it's humbling.",
         stats: [
           { value: "3", label: "Programs so far" },
           { value: "Aug 2026", label: "Started" },

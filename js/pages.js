@@ -91,19 +91,19 @@
 
         if (response.ok && result.success) {
           form.reset();
-          setStatus("Message sent. Expect a reply within a day.", "success");
+          setStatus("Message sent! Expect a reply within a day. Maybe sooner if I need a break.", "success");
         } else {
           setStatus(
             result.message ||
-              "Something went wrong. Please try again or email me.",
+              "Well, that broke. Please try again or just email me.",
             "error",
           );
         }
       } catch (error) {
         setStatus(
           error.name === "AbortError"
-            ? "That took too long. Please try again or email me directly."
-            : "Couldn't send your message. Check your connection or email me directly.",
+            ? "That took forever. Try again, or email me directly."
+            : "Couldn't send that. Check your connection, or email me directly.",
           "error",
         );
       } finally {
@@ -495,7 +495,7 @@
 
       if (summary) {
         summary.textContent =
-          "The graph couldn't load right now. You can see it on GitHub.";
+          "The graph is shy today. You can see it on GitHub.";
       }
     }
 
@@ -561,28 +561,28 @@
         spread: 90,
         rain: 0,
         pop: 0.04,
-        text: "A chai! Thank you.",
+        text: "A chai! You're a legend.",
       },
       100: {
         count: 18,
         spread: 130,
         rain: 0,
         pop: 0.06,
-        text: "A coffee. That's kind, thank you!",
+        text: "A coffee! Now we're friends.",
       },
       250: {
         count: 34,
         spread: 190,
         rain: 16,
         pop: 0.09,
-        text: "A good lunch! You're the best.",
+        text: "Lunch! I'm legitimately emotional.",
       },
       500: {
         count: 64,
         spread: 290,
         rain: 48,
         pop: 0.13,
-        text: "A big boost! Thank you so much!",
+        text: "A big boost! Okay, you're my favourite visitor.",
       },
     };
     const COLORS = ["#b8f36b", "#719f36", "#20221f", "#c7ff84", "#4b6d2d"];
@@ -787,7 +787,7 @@
 
         copyButton.setAttribute("data-copied", "");
         if (copyLabel) copyLabel.textContent = "Copied";
-        if (status) status.textContent = "UPI ID copied to clipboard.";
+        if (status) status.textContent = "UPI ID copied. Go forth and tip.";
       } catch (error) {
         if (status) {
           status.textContent = `Could not copy. The UPI ID is ${id}.`;
