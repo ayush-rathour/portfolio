@@ -31,8 +31,8 @@
       lead: "An expense tracker that lives entirely in your browser. Log your spending, search it instantly, make sense of it with charts and insights, and keep every byte on your own device. Your snack budget stays between you and your phone.",
       meta: [
         ["Role", "Designer & developer"],
-        ["Timeline", "Oct 2024 - present"],
-        ["Version", "v18.0"],
+        ["Timeline", "Oct 2024"],
+        ["Version", "v18+"],
         ["Platforms", "Web, PWA, Android APK"],
       ],
       image: {
@@ -162,18 +162,18 @@
       id: "noviq",
       type: "Product",
       title: "NOVIQ",
-      tagline: "A digital resource store, made in India",
+      tagline: "Word & text packs and developer posters, made in India",
       status: "Live · Storefront",
-      lead: "A store for learners and builders: visual guides, cheat sheets, workbooks, Notion templates and starter kits, with a free library, a blog and an assistant that answers questions straight from the catalogue. Shopping, but nerdier.",
+      lead: "A store for learners and builders: interview and exam notes, README templates, content drafts and print-ready developer posters, with a free library to try first. Files you use, not just read.",
       meta: [
         ["Role", "Designer & developer"],
-        ["Timeline", "Nov 2026 - present"],
-        ["Catalogue", "14 resources, 5 categories"],
+        ["Timeline", "Nov 2026"],
+        ["Catalogue", "14 resources, 4 categories"],
         ["Built with", "HTML, CSS, JavaScript"],
       ],
       image: {
         src: "../assets/Project_Images/noviq_img.webp",
-        alt: "NOVIQ home page with the headline Learn. Build. Create. and floating resource cards",
+        alt: "NOVIQ home page preview with the headline Study. Create. Ship. and featured resource cards",
       },
       links: [
         {
@@ -186,71 +186,71 @@
         },
       ],
       why: {
-        title: "Good resources exist.|Clear ones are rare.",
+        title: "Good resources exist.|Usable ones are rare.",
         body: [
-          "After learning HTML, CSS, Git, Python and C in public, I wanted to turn it into resources other beginners could actually use. Too many study materials hide the basics: who it's for, what level it assumes and what you even get.",
-          "NOVIQ puts those answers first. Every resource states its audience, level, formats, contents and prerequisites up front, and the whole store follows one rule: if it doesn't help you do something, it doesn't ship.",
+          "After learning HTML, CSS, Git, Python and C in public, I wanted to turn it into resources other beginners could actually use. Too many study materials are pretty to read and awkward to use, and they hide the basics: what you get, in which format and what you're allowed to do with it.",
+          "NOVIQ puts those answers first. Every pack states its contents, formats and licence before you pay, and the files open in Word, Google Docs, Notepad or any editor, so you can edit them, publish from them or print them.",
         ],
         points: [
-          "Audience, level, formats and contents stated up front",
-          "A free library to try before you buy anything",
-          "Bundles that combine guides, workbooks and templates",
-          "Honest, human ordering, with no payment taken on the site",
+          "Contents, formats and licence stated up front",
+          "Word and text files that open anywhere, plus print-ready PDF and PNG posters",
+          "A free library to judge the quality before you buy",
+          "Bundles that group related packs at a saving",
         ],
       },
       how: {
-        title: "Browse, ask,|then enquire.",
+        title: "Browse, pay,|then download.",
         intro:
-          "NOVIQ is a multi-page storefront. A visitor can explore, try something free, get an answer from the assistant and place an order without making an account.",
+          "NOVIQ is a multi-page storefront with no accounts. A visitor can explore, try something free and order a pack by UPI, and every order is handled personally.",
         steps: [
           {
             title: "Explore",
-            text: "Browse 14 resources across Build, Learn, Organize and Practice, plus Bundles. Search by title, topic or level and sort by featured or price.",
+            text: "Browse 14 resources across four collections: Study, Content, Templates and Posters. Search by title or topic, or open a bundle.",
           },
           {
             title: "Check the details",
-            text: "Each product page lists who it is for, the level, the file formats, what is included and what you need to know first.",
+            text: "Each product page lists the contents, the file formats and the licence, and most show a sample excerpt before you pay.",
           },
           {
             title: "Try something free",
-            text: "Three free PDFs (HTML & CSS, JavaScript Essentials and Git & GitHub) sit in the free library, so a visitor can judge the quality first.",
+            text: "The free library has Word and text downloads that come straight from the page, so a visitor can judge the quality first.",
           },
           {
-            title: "Ask the assistant",
-            text: "The built-in NOVIQ assistant searches the catalogue and the blog notes, and answers common questions from the site's own FAQ.",
+            title: "Pay by UPI",
+            text: "Choosing Buy now shows a QR code. Scan it, or tap to pay from a phone.",
           },
           {
-            title: "Send an enquiry",
-            text: "Resources are collected in an enquiry list and sent through the contact form. The reply includes payment details and an order reference, and files are delivered by email once payment is confirmed.",
+            title: "Confirm the payment",
+            text: "The visitor enters an email address and the 12-digit UPI transaction ID, which tells me exactly which payment to match.",
           },
           {
-            title: "Keep learning",
-            text: "Blog Notes holds eight short explainers, from how the internet works to APIs, databases, deployment and cybersecurity basics.",
+            title: "Receive the files",
+            text: "Once the payment is confirmed, the files are emailed privately. If something is faulty, it gets fixed or replaced.",
           },
         ],
       },
       built: {
         title: "Content as data,|not copy and paste.",
         body: [
-          "I made the first commit on 4 November 2026. By 11 November the project had grown from a first layout into a full storefront with a catalogue, free library, blog, refund policy and assistant. It is plain HTML, CSS and JavaScript with no framework and no build step.",
-          "Products, categories and blog notes live in three JSON files, and the pages render from them. Adding a resource means adding one entry, and the catalogue, search, filters, bundles and assistant all pick it up.",
+          "I made the first commit on 4 November 2026. By 11 November the project had grown from a first layout into a full storefront with a catalogue, free library, bundles and a refund policy. It is plain HTML, CSS and JavaScript with no framework and no build step.",
+          "Products and categories live in JSON files, and the pages render from them. Adding a resource means adding one entry, and the explore page, search, bundles and free library all pick it up.",
         ],
         decisions: [
           {
             title: "One catalogue, many pages",
-            text: "A single products.json feeds the explore page, product pages, bundles, free library and assistant, so the data is written once and cannot drift out of sync.",
+            text: "A single data file feeds the explore page, product pages, bundles and free library, so each fact is written once and cannot drift out of sync.",
           },
           {
-            title: "Enquiry instead of checkout",
-            text: "No payment is taken on the site. Orders start as an email enquiry that I answer by hand, and the enquiry list is saved in the visitor's own browser, with no accounts and no payment data to protect.",
+            title: "Orders handled by hand",
+            text: "There is no payment gateway. The buyer pays by UPI, I match the transaction ID and email the files myself, so every customer knows who has their order. The trade-off is speed, which is why automatic delivery is on the list.",
           },
           {
-            title: "An assistant with no backend",
-            text: "The assistant runs entirely in the browser, with no external service, API key or tracking. It reads the same JSON files as the rest of the site.",
+            title: "A licence on every pack",
+            text: "Buyers can edit and publish the content, but not resell or share the files. Saying so on each product page avoids awkward questions later.",
           },
           {
             title: "Clear terms from day one",
-            text: "A refund policy states plainly when a full refund applies, covering faulty or missing files and duplicate payments, because digital files cannot be handed back.",
+            text: "A refund policy states plainly when a full refund applies, covering faulty or undeliverable files and duplicate payments, because digital files cannot be handed back.",
           },
         ],
         stackLabel: "Built with",
@@ -259,7 +259,7 @@
           "CSS3",
           "Vanilla JavaScript",
           "JSON data files",
-          "Inline SVG art",
+          "UPI payments",
           "Web3Forms",
           "Web App Manifest",
           "Git & GitHub",
@@ -267,22 +267,22 @@
         ],
       },
       hard: {
-        title: "Teaching a search box to understand questions.",
-        text: "The assistant had to understand plain questions like a cheap Python workbook for beginners, with no AI service behind it. Just logic and stubbornness. It needed a ranked index that weights a title above a description, drops filler words, copes with plurals and synonyms such as js for JavaScript, and recognises filters like free, beginner and category. Getting it to answer sensibly, and to say so honestly when nothing matches, took the most iteration.",
+        title: "Making a manual payment feel trustworthy.",
+        text: "Without a payment gateway, a stranger has to pay a small shop by QR code and wait for a human to reply. That only works if every step is obvious. The order flow had to say what to do, what happens next and what to do if something goes wrong, so it became three short steps, a visible refund policy and a contact page. Designing for trust took more care than designing the pages.",
       },
       outcome: {
-        body: "NOVIQ went from first commit to a full storefront in a week. It's a young project, so the numbers below describe what exists today, not traction. It's also the first product I've designed, written and shipped end to end as a store, not just an app.",
+        body: "NOVIQ went from first commit to a full storefront in a week, and it has been refined since, from what it sells to how it takes orders. It's a young project, so the numbers below describe what exists today, not traction. It's also the first product I've designed, written and shipped end to end as a store, not just an app.",
         stats: [
           { value: "14", label: "Resources" },
-          { value: "8", label: "Blog notes" },
-          { value: "3", label: "Free PDFs" },
-          { value: "7 days", label: "First commit to assistant" },
+          { value: "4", label: "Collections" },
+          { value: "4", label: "File formats" },
+          { value: "₹0", label: "Free library" },
         ],
       },
       next: [
-        "Publish sample pages from each paid resource",
         "Deliver files automatically once a payment is confirmed",
-        "Grow the library with new guides, workbooks and templates",
+        "Add buyer reviews as the first orders come in",
+        "Grow the library with new packs, bundles and posters",
       ],
     },
 
@@ -605,7 +605,250 @@
       ],
     },
 
-    /* ---------- 06 · Python Utilities ---------- */
+    /* ---------- 06 · DevLog ---------- */
+    {
+      id: "devlog",
+      type: "Web app",
+      title: "DevLog",
+      tagline: "A personal record of my development journey",
+      status: "Live · Daily log",
+      lead: "A daily journal for my dev work, one day at a time. I log what I built and learned, and DevLog turns it into a calendar, a 26-week activity grid, streaks, tag insights and a searchable timeline I can look back on or export as a PDF. Accountability, but with charts.",
+      meta: [
+        ["Role", "Designer & developer"],
+        ["Timeline", "Nov 2026"],
+        ["Type", "Daily developer journal"],
+        ["Address", "devlog.ayushrathour.site"],
+      ],
+      image: {
+        src: "../assets/Project_Images/devlog_img.webp",
+        alt: "DevLog home page preview with the headline Building. Learning. Documenting., a weekly view and a 26-week activity grid",
+      },
+      links: [
+        {
+          label: "Open DevLog",
+          href: "https://devlog.ayushrathour.site",
+        },
+        {
+          label: "Source on GitHub",
+          href: "https://github.com/ayush-rathour/devlog",
+        },
+      ],
+      why: {
+        title: "Progress is easy to forget.|A log makes it obvious.",
+        body: [
+          "While learning in public I kept finishing small things and forgetting them: a bug fixed, a concept that finally clicked, a feature shipped. Weeks later I couldn't say what I'd actually done. Embarrassing.",
+          "DevLog gives those small wins a home. One short entry a day builds a record I can scroll back through, and the habit of writing it keeps me consistent. Tags then show where my time really went.",
+        ],
+        points: [
+          "Log what I did each day in a few lines",
+          "See consistency at a glance with streaks and an activity grid",
+          "See where my time went, by tag, for all time, this year or this month",
+          "Search and filter the timeline by year and month, and export it as a PDF",
+        ],
+      },
+      how: {
+        title: "Log it,|then look back.",
+        intro:
+          "DevLog is built around a daily habit. Adding an entry takes a moment, and everything else is generated from those entries.",
+        steps: [
+          {
+            title: "Log today",
+            text: "A badge on the home page shows whether today is logged and how many things I got done, so the habit is always in view.",
+          },
+          {
+            title: "Check the week",
+            text: "A This week strip shows the current seven days, with today highlighted.",
+          },
+          {
+            title: "Read the grid",
+            text: "A Last 26 weeks grid shades each day from less to more by how much I logged, in the same spirit as a GitHub contribution graph.",
+          },
+          {
+            title: "Browse the calendar",
+            text: "A month calendar lets me step between months and switch the year to see what happened on any day.",
+          },
+          {
+            title: "See where the time went",
+            text: "The Insights view draws a bubble for each tag, sized by the days I logged it, with lines joining tags used on the same day. A caption names the pair used together most often, and a switch limits it to all time, this year or this month.",
+          },
+          {
+            title: "Search the timeline",
+            text: "The timeline lists every entry. Pressing the slash key jumps to search, and filters narrow it by year and month.",
+          },
+        ],
+      },
+      built: {
+        title: "Small entries,|big picture.",
+        body: [
+          "DevLog is a plain web app with separate views for the calendar, insights and timeline. Entries live in a single data.json file, and every number on the page, from the streak to the activity grid to the tag bubbles, is calculated from it, so there is one source of truth.",
+          "It lives on its own subdomain next to my portfolio and shares its look: clean cards, a calm accent and a bold headline.",
+        ],
+        decisions: [
+          {
+            title: "One entry, many views",
+            text: "Entries are written once. The calendar, activity grid, insights, timeline and PDF are all generated from them, so they can never disagree.",
+          },
+          {
+            title: "Tags that connect",
+            text: "Each entry carries tags, and the insights view links tags that appeared on the same day. It shows which topics I tend to learn together, not just how long I spent.",
+          },
+          {
+            title: "A familiar grid",
+            text: "Shading days from less to more borrows a pattern developers already read at a glance, so no explanation is needed.",
+          },
+          {
+            title: "Keyboard-friendly search",
+            text: "The slash shortcut for search is a small habit borrowed from tools developers already use, and it keeps looking things up fast.",
+          },
+        ],
+        stackLabel: "Built with",
+        stack: [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "JSON data file",
+          "Responsive layout",
+          "PDF export",
+          "Git & GitHub",
+        ],
+      },
+      hard: {
+        title: "Making a habit tool that does not nag.",
+        text: "The hard part was deciding what counts. A streak that resets harshly feels like a punishment, and one that's too forgiving means nothing. Streak design is weirdly philosophical. Settling on clear rules for what counts as a logged day, then keeping the grid, the cards, the calendar and the tag insights all in agreement with those rules, took more care than drawing any of the screens.",
+      },
+      outcome: {
+        body: "DevLog is young, so the numbers describe what exists today, not long-term use. It started as a grid and a calendar and has grown tag insights and search since. It's the tool I wanted for my own learning, and my first project built around a daily habit instead of a one-off product.",
+        stats: [
+          { value: "26", label: "Weeks in the grid" },
+          { value: "3", label: "Views: calendar, insights, timeline" },
+          { value: "3", label: "Insight ranges" },
+          { value: "PDF", label: "Export" },
+        ],
+      },
+      next: [
+        "Show weekly and monthly summaries in the insights view",
+        "Link entries to the commits and projects they relate to",
+        "Chart how my tags shift over the months",
+      ],
+    },
+
+    /* ---------- 07 · Plainly ---------- */
+    {
+      id: "plainly",
+      type: "Notes site",
+      title: "Plainly",
+      tagline: "Plain-English notes on how the web works",
+      status: "Live · 50 notes",
+      lead: "Fifty short notes that explain how the web works without the jargon wall, from how the internet actually works to Git, design, security and AI. Every note has a level, a reading time and its own two-ink illustration. Learning in public, but readable.",
+      meta: [
+        ["Role", "Writer, designer & developer"],
+        ["Timeline", "Dec 2026"],
+        ["Library", "50 notes, 5 topics"],
+        ["Address", "plainly.ayushrathour.site"],
+      ],
+      image: {
+        src: "../assets/Project_Images/plainly_img.webp",
+        alt: "Plainly home page with a grid of notes, topic filters and two-colour illustrations, headed by How the Internet Actually Works",
+      },
+      links: [
+        {
+          label: "Read Plainly",
+          href: "https://plainly.ayushrathour.site/",
+        },
+      ],
+      why: {
+        title: "The web is explained badly.|It doesn't have to be.",
+        body: [
+          "When I started learning on a phone in 2022, most explanations of how the web works assumed I already knew the words they were using. Things like DNS, APIs, Git and databases are simple ideas wrapped in vocabulary.",
+          "Plainly is the explanation I wanted back then. Each note takes one idea and says it in plain English, so a beginner can finish it and actually know something new, in a few minutes.",
+        ],
+        points: [
+          "One idea per note, in everyday words",
+          "A level and a reading time on every note, so you know what you are starting",
+          "Five topics: Development, Technology, Design, Security and AI",
+          "Search, a Random note and a Glossary for when you get stuck on a word",
+        ],
+      },
+      how: {
+        title: "Pick a note,|read it plainly.",
+        intro:
+          "Plainly is deliberately simple. A visitor lands on the notes, picks one and reads it, with no account and nothing to install.",
+        steps: [
+          {
+            title: "Browse the notes",
+            text: "The home page opens on a featured note, with a grid of the rest. Topic filters show how many notes each holds: Development 14, Technology 10, Design 8, Security 9 and AI 9.",
+          },
+          {
+            title: "Check the level and time",
+            text: "Every card shows whether the note is Beginner or Intermediate, marked with dots, and how many minutes it takes to read.",
+          },
+          {
+            title: "Search for a question",
+            text: "A Search page finds notes by what you are wondering about, rather than by a title you would have to guess.",
+          },
+          {
+            title: "Feel lucky",
+            text: "Random opens a note you did not plan to read, which is how I like to learn things I did not know I wanted to know.",
+          },
+          {
+            title: "Look up a word",
+            text: "The Glossary explains the jargon in one place, so a hard term never stops a note halfway.",
+          },
+        ],
+      },
+      built: {
+        title: "Writing first,|code second.",
+        body: [
+          "Plainly is a small site built with HTML, CSS and JavaScript, and it lives on its own subdomain next to my portfolio. The notes are rendered in the browser, and a skip link lets keyboard users jump straight to them.",
+          "The look is deliberately quiet: a light page, a strong headline typeface and one illustration per note, so the writing stays in front.",
+        ],
+        decisions: [
+          {
+            title: "Two inks per note",
+            text: "Each illustration is made from overlapping shapes in two colours, like a two-colour print. It gives all 50 notes a shared look without needing 50 different styles.",
+          },
+          {
+            title: "Levels, not gatekeeping",
+            text: "Marking a note Beginner or Intermediate, with its reading time, lets people choose for themselves instead of guessing if a note is for them.",
+          },
+          {
+            title: "Four ways in",
+            text: "Notes, Search, Random and Glossary cover different ways of learning: browsing, asking, wandering and looking up a word.",
+          },
+          {
+            title: "Accessible from the start",
+            text: "A skip-to-content link and a clear message when JavaScript is off are small details that make the page easier to use for more people.",
+          },
+        ],
+        stackLabel: "Built with",
+        stack: [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "Responsive layout",
+          "Git & GitHub",
+        ],
+      },
+      hard: {
+        title: "Explaining simply is harder than explaining.",
+        text: "Writing something short and plain is harder than writing something long and technical. Each note needs one clear idea, an honest level of detail and an everyday comparison that does not mislead, and fifty of them need to sound like the same person at the same level. Cutting a note down until a beginner can follow it, without making it wrong, took more passes than building the site.",
+      },
+      outcome: {
+        body: "Plainly is new, so there are no traffic numbers to show. It's the project where I practise the skill I care about most: explaining what I've learned so that someone else can use it.",
+        stats: [
+          { value: "50", label: "Notes" },
+          { value: "5", label: "Topics" },
+          { value: "4", label: "Ways in: notes, search, random, glossary" },
+        ],
+      },
+      next: [
+        "Keep adding notes on the questions beginners ask most",
+        "Put each note's text in the page itself so search engines can read it too",
+        "Link notes to the NOVIQ pack or project that goes deeper",
+      ],
+    },
+
+    /* ---------- 08 · Python Utilities ---------- */
     {
       id: "python-utilities",
       type: "Python",
@@ -710,128 +953,7 @@
       ],
     },
 
-    /* ---------- 08 · DevLog ---------- */
-    {
-      id: "devlog",
-      type: "Web app",
-      title: "DevLog",
-      tagline: "A log of my journey in development",
-      status: "Live · Daily log",
-      lead: "A daily journal for my dev work. I log what I built and learned each day, and DevLog turns it into a calendar, an activity grid, streaks, insights and a timeline I can look back on or export as a PDF. Accountability, but with charts.",
-      meta: [
-        ["Role", "Designer & developer"],
-        ["Timeline", "Nov 2026 - present"],
-        ["Type", "Daily developer journal"],
-        ["Address", "devlog.ayushrathour.site"],
-      ],
-      image: {
-        src: "../assets/Project_Images/devlog_img.webp",
-        alt: "DevLog home page with the headline Building. Learning. Documenting., a weekly view and a 26-week activity grid",
-      },
-      links: [
-        {
-          label: "Open DevLog",
-          href: "https://devlog.ayushrathour.site",
-        },
-      ],
-      why: {
-        title: "Progress is easy to forget.|A log makes it obvious.",
-        body: [
-          "While learning in public I kept finishing small things and forgetting them: a bug fixed, a concept that finally clicked, a feature shipped. Weeks later I couldn't say what I'd actually done. Embarrassing.",
-          "DevLog gives those small wins a home. One short entry a day builds a record I can scroll back through, and the habit of writing it keeps me consistent.",
-        ],
-        points: [
-          "Log what I did each day in a few lines",
-          "See consistency at a glance with streaks and an activity grid",
-          "Look back by month, by year or as a timeline",
-          "Export the whole log as a PDF to keep or share",
-        ],
-      },
-      how: {
-        title: "Log it,|then look back.",
-        intro:
-          "DevLog is built around a daily habit. Adding an entry takes a moment, and everything else is generated from those entries.",
-        steps: [
-          {
-            title: "Log today",
-            text: "A badge on the home page shows whether today is logged and how many things I got done, so the habit is always in view.",
-          },
-          {
-            title: "Check the week",
-            text: "A This week strip shows the current seven days, with today highlighted.",
-          },
-          {
-            title: "Read the grid",
-            text: "A Last 26 weeks grid shades each day by how much I logged, in the same spirit as a GitHub contribution graph.",
-          },
-          {
-            title: "Track the numbers",
-            text: "Summary cards count days logged, things done, entries this month and the longest streak, with a live streak badge in the header.",
-          },
-          {
-            title: "Browse the calendar",
-            text: "A month calendar lets me step between months and switch the year to see what happened on any day.",
-          },
-          {
-            title: "Export it",
-            text: "An Export PDF button turns the log into a document, so the record is not locked inside the site.",
-          },
-        ],
-      },
-      built: {
-        title: "Small entries,|big picture.",
-        body: [
-          "DevLog is a plain web app with separate views for the calendar, insights and timeline. Every number on the page, from the streak to the activity grid, is calculated from the same daily entries, so there is one source of truth.",
-          "It lives on its own subdomain next to my portfolio and shares its look: clean cards, a calm green accent and a bold headline.",
-        ],
-        decisions: [
-          {
-            title: "One entry, many views",
-            text: "Entries are written once. The calendar, activity grid, insights, timeline and PDF are all generated from them, so they can never disagree.",
-          },
-          {
-            title: "Streaks that motivate",
-            text: "The current streak sits in the header and the longest streak has its own card, which makes missing a day visible without being punishing.",
-          },
-          {
-            title: "A familiar grid",
-            text: "Shading days from light to dark green borrows a pattern developers already read at a glance, so no explanation is needed.",
-          },
-          {
-            title: "Portable by design",
-            text: "PDF export means the log can be saved, printed or attached to an application without needing the site.",
-          },
-        ],
-        stackLabel: "Built with",
-        stack: [
-          "HTML5",
-          "CSS3",
-          "JavaScript",
-          "Responsive layout",
-          "PDF export",
-          "Git & GitHub",
-        ],
-      },
-      hard: {
-        title: "Making a habit tool that does not nag.",
-        text: "The hard part was deciding what counts. A streak that resets harshly feels like a punishment, and one that's too forgiving means nothing. Streak design is weirdly philosophical. Settling on clear rules for what counts as a logged day, then keeping the grid, the cards and the calendar all in agreement with those rules, took more care than drawing any of the screens.",
-      },
-      outcome: {
-        body: "DevLog is young, so the numbers describe what exists today, not long-term use. It's the tool I wanted for my own learning, and my first project built around a daily habit instead of a one-off product.",
-        stats: [
-          { value: "26", label: "Weeks in the grid" },
-          { value: "3", label: "Views: calendar, insights, timeline" },
-          { value: "PDF", label: "Export" },
-        ],
-      },
-      next: [
-        "Add tags so entries can be filtered by topic or project",
-        "Show weekly and monthly summaries in the insights view",
-        "Link entries to the commits and projects they relate to",
-      ],
-    },
-
-    /* ---------- 07 · C Projects ---------- */
+    /* ---------- 09 · C Projects ---------- */
     {
       id: "c-projects",
       type: "C programming",

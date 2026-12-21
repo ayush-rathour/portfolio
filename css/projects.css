@@ -156,7 +156,7 @@
 .pg-visual .project-card-top {
   position: absolute;
   z-index: 3;
-  top: 12px;
+  bottom: 12px;
   right: 12px;
   left: 12px;
   margin: 0;
@@ -381,6 +381,9 @@
   }
   .pg-card:nth-child(8) {
     animation-delay: 360ms;
+  }
+  .pg-card:nth-child(9) {
+    animation-delay: 410ms;
   }
 
   @keyframes pg-in {
