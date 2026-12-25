@@ -57,10 +57,13 @@ const stops = [
 
 const menuLinks = document.querySelectorAll(".nav nav a, .drawer nav a");
 
-const setActiveDot = () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
+// Section positions are measured only when the layout changes.
+let max = 0,
+  starts = [];
+const measure = () => {
+  max = document.documentElement.scrollHeight - innerHeight;
   // A section starts when its top passes 40% of the screen.
-  const starts = stops.map(({ section }, i) =>
+  starts = stops.map(({ section }, i) =>
     i
       ? Math.min(
           max,
@@ -68,6 +71,11 @@ const setActiveDot = () => {
         )
       : 0,
   );
+  setActiveDot();
+};
+
+let current = -1;
+const setActiveDot = () => {
   let active = 0;
   starts.forEach((start, i) => {
     if (scrollY >= start) active = i;
@@ -84,8 +92,10 @@ const setActiveDot = () => {
         1,
         (scrollY - starts[active]) / Math.max(1, end - starts[active]),
       );
+  stops[active].link.style.setProperty("--p", progress);
+  if (active === current) return; // the rest only changes between sections
+  current = active;
   stops.forEach(({ link }, i) => {
-    link.style.setProperty("--p", i === active ? progress : 0);
     if (i === active) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   });
@@ -97,5 +107,67 @@ const setActiveDot = () => {
   });
 };
 addEventListener("scroll", setActiveDot, { passive: true });
-addEventListener("resize", setActiveDot);
-setActiveDot();
+addEventListener("resize", measure);
+new ResizeObserver(measure).observe(document.body);
+
+// Liquid glass: bend what's behind the edges of the header (Chromium only).
+if (
+  navigator.userAgentData &&
+  matchMedia("(pointer: fine)").matches &&
+  navigator.hardwareConcurrency >= 8
+) {
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    `<svg width="0" height="0" style="position:absolute" aria-hidden="true" color-interpolation-filters="sRGB">
+      <filter id="lens" filterUnits="userSpaceOnUse" x="0" y="0">
+        <feImage x="0" y="0" result="map"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="36" xChannelSelector="R" yChannelSelector="G"/>
+      </filter></svg>`,
+  );
+  const filter = document.getElementById("lens");
+  const image = filter.querySelector("feImage");
+  const drawLens = () => {
+    const w = nav.offsetWidth,
+      h = nav.offsetHeight,
+      r = Math.min(32, h / 2, w / 2),
+      bezel = 18;
+    if (!w || !h) return;
+    const canvas = Object.assign(document.createElement("canvas"), {
+      width: w,
+      height: h,
+    });
+    const ctx = canvas.getContext("2d");
+    const data = ctx.createImageData(w, h);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const px = x + 0.5 - w / 2,
+          py = y + 0.5 - h / 2,
+          qx = Math.abs(px) - (w / 2 - r),
+          qy = Math.abs(py) - (h / 2 - r),
+          ax = Math.max(qx, 0),
+          ay = Math.max(qy, 0),
+          len = Math.hypot(ax, ay),
+          depth = r - len - Math.min(Math.max(qx, qy), 0);
+        let nx = 0,
+          ny = 0;
+        if (len) {
+          nx = (Math.sign(px) * ax) / len;
+          ny = (Math.sign(py) * ay) / len;
+        } else if (qx > qy) nx = Math.sign(px);
+        else ny = Math.sign(py);
+        const s = Math.max(0, Math.min(1, 1 - depth / bezel)) ** 2;
+        data.data.set(
+          [128 - nx * s * 127, 128 - ny * s * 127, 128, 255],
+          (y * w + x) * 4,
+        );
+      }
+    ctx.putImageData(data, 0, 0);
+    for (const el of [filter, image]) {
+      el.setAttribute("width", w);
+      el.setAttribute("height", h);
+    }
+    image.setAttribute("href", canvas.toDataURL());
+    nav.classList.add("refract");
+  };
+  new ResizeObserver(drawLens).observe(nav);
+}

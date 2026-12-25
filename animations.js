@@ -11,12 +11,15 @@
 
   const bar = document.body.appendChild(document.createElement("div"));
   bar.className = "progress";
+  // Measure the page only when its size changes, not on every scroll.
+  let max = 0;
+  const measure = () =>
+    (max = document.documentElement.scrollHeight - innerHeight);
+  new ResizeObserver(measure).observe(document.body);
+  addEventListener("resize", measure);
   addEventListener(
     "scroll",
-    () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      bar.style.transform = `scaleX(${max ? scrollY / max : 0})`;
-    },
+    () => (bar.style.transform = `scaleX(${max ? scrollY / max : 0})`),
     { passive: true },
   );
 
@@ -362,12 +365,30 @@
           (H - height) / 2 + (phone ? side * (height + gap) : 0),
           p,
         );
-        card.style.width = `${width}px`;
-        card.style.height = `${height}px`;
+        // Writing a size forces layout, so only do it when the size changes.
+        const w = `${Math.round(width)}px`,
+          h = `${Math.round(height)}px`;
+        if (card.style.width !== w) card.style.width = w;
+        if (card.style.height !== h) card.style.height = h;
         card.style.transform = `translate(calc(-50% + ${x}px), ${top}px) scale(${scale}) rotate(${side * 7 * (1 - p)}deg)`;
       });
     };
-    addEventListener("scroll", draw, { passive: true });
+    // At most one update per frame, and none while the images are off screen.
+    let queued = false,
+      visible = true;
+    const schedule = () => {
+      if (queued || !visible) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        draw();
+      });
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      draw(); // settle in the right place, even after a fast jump
+    }).observe(track);
+    addEventListener("scroll", schedule, { passive: true });
     addEventListener("resize", draw);
     draw();
   }
