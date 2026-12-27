@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Project | Ayush Rathour</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+      :root {
+        --bg: #f5f5f7;
+      }
+      html body {
+        background: var(--bg);
+      }
+      .glass {
+        background: rgb(255 255 255 / 0.62);
+        border: 1px solid rgb(255 255 255 / 0.85);
+        box-shadow:
+          inset 0 1px 1px #fff,
+          0 0 0 1px rgb(20 24 60 / 0.06),
+          0 18px 48px rgb(20 24 60 / 0.12);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        backdrop-filter: blur(24px) saturate(180%);
+      }
+      .stage-img {
+        position: relative;
+        margin: 12px;
+      }
+      #shot {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        max-height: 86svh;
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 28px;
+        background: var(--tile);
+      }
+      .back {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 2;
+        padding: 9px 18px;
+        border-radius: 99px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      header {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px 40px;
+        width: min(1040px, 100% - 40px);
+        margin: -56px auto 0;
+        padding: 28px 32px;
+        border-radius: 28px;
+      }
+      header > div:first-child {
+        flex: 1 1 360px;
+      }
+      h1 {
+        font-family: var(--display);
+        font-size: clamp(36px, 5vw, 64px);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        margin-left: 0;
+      }
+      .lead {
+        margin-top: 6px;
+        max-width: 46ch;
+        font-size: clamp(16px, 1.6vw, 18px);
+        color: #3d455c;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .links .btn {
+        padding: 11px 22px;
+        font-size: 14px;
+      }
+      .links .quiet {
+        background: rgb(255 255 255 / 0.7);
+        color: var(--ink);
+        box-shadow:
+          inset 0 1px 1px #fff,
+          0 0 0 1px rgb(20 24 60 / 0.1);
+      }
+      .links .quiet:hover {
+        background: #fff;
+        color: var(--violet);
+      }
+      main {
+        width: min(1040px, 100% - 40px);
+        margin-inline: auto;
+        padding: 40px 32px;
+      }
+      section p,
+      #does {
+        max-width: 68ch;
+      }
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        padding-bottom: 48px;
+        font-weight: 500;
+      }
+      .meta span::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      section {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 12px 32px;
+        padding-block: 40px;
+        border-top: 1px solid #dfe1ea;
+        font-size: 18px;
+        line-height: 1.7;
+      }
+      h2 {
+        font-size: 18px;
+        line-height: 1.7;
+      }
+      #does li + li {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #e8eaf2;
+      }
+      .pager {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .pager a {
+        padding: 20px 24px;
+        border-radius: 20px;
+        font: 600 18px var(--display);
+      }
+      .pager a::before {
+        content: attr(data-label);
+        display: block;
+        font:
+          400 13px Inter,
+          sans-serif;
+        color: var(--muted);
+      }
+      .pager a:last-child {
+        text-align: right;
+      }
+      a:not(.btn):hover {
+        color: var(--violet);
+      }
+      @media (max-width: 700px) {
+        .stage-img {
+          margin: calc(64px + env(safe-area-inset-top, 0px)) 8px 8px;
+        }
+        #shot {
+          max-height: none;
+          border-radius: 20px;
+        }
+        header {
+          width: calc(100% - 32px);
+          margin-top: 4px;
+          padding: 22px 20px;
+        }
+        header > div:first-child {
+          flex-basis: 100%;
+        }
+        .meta {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        section {
+          grid-template-columns: 1fr;
+          padding-block: 28px;
+          font-size: 16px;
+        }
+      }
+      @media (prefers-reduced-transparency: reduce) {
+        .glass {
+          background: #fff;
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+        }
+      }
+      /* Phone layout */
+      @media (max-width: 700px) {
+        .back {
+          position: fixed;
+          top: calc(14px + env(safe-area-inset-top, 0px));
+          left: 16px;
+        }
+        .links {
+          width: 100%;
+        }
+        .links .btn {
+          flex: 1;
+          text-align: center;
+          padding-block: 13px;
+        }
+        main {
+          width: calc(100% - 32px);
+          padding-inline: 0;
+          padding-block: 16px calc(32px + env(safe-area-inset-bottom, 0px));
+        }
+        .meta,
+        section {
+          background: #fff;
+          border-radius: 20px;
+        }
+        .meta {
+          gap: 0;
+          padding: 4px 18px;
+          margin-bottom: 12px;
+        }
+        .meta span {
+          display: flex;
+          justify-content: space-between;
+          align-items: baseline;
+          gap: 16px;
+          padding: 12px 0;
+          text-align: right;
+          font-size: 14px;
+        }
+        .meta span + span {
+          border-top: 1px solid var(--line);
+        }
+        .meta span::before {
+          flex: none;
+          text-align: left;
+        }
+        section {
+          border: 0;
+          gap: 8px;
+          padding: 20px 18px;
+          margin-bottom: 12px;
+          font-size: 15px;
+          line-height: 1.65;
+        }
+        h2 {
+          font-size: 17px;
+        }
+        .pager {
+          gap: 10px;
+          margin-top: 20px;
+        }
+        .pager a {
+          padding: 14px 16px;
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage-img">
+      <a class="back glass" href="index.html#work">← All work</a>
+      <img id="shot" alt="" width="1920" height="1080" />
+    </div>
+    <header class="glass">
+      <div>
+        <h1 id="name"></h1>
+        <p class="lead" id="intro"></p>
+      </div>
+      <div class="links">
+        <a class="btn" id="live" target="_blank" rel="noopener noreferrer"
+          >Visit site</a
+        >
+        <a class="btn quiet" id="code" target="_blank" rel="noopener noreferrer"
+          >GitHub</a
+        >
+      </div>
+    </header>
+    <main>
+      <div class="meta">
+        <span id="role" data-label="Role"></span
+        ><span id="date" data-label="Date"></span
+        ><span id="type" data-label="Built with"></span>
+      </div>
+      <section>
+        <h2>What it does</h2>
+        <ul id="does"></ul>
+      </section>
+      <section>
+        <h2>The hard part</h2>
+        <p id="hard"></p>
+      </section>
+      <section>
+        <h2>Outcome</h2>
+        <p id="outcome"></p>
+      </section>
+      <nav class="pager">
+        <a class="glass" id="prev" data-label="Previous"></a
+        ><a class="glass" id="next" data-label="Next"></a>
+      </nav>
+    </main>
+    <script src="projects.js"></script>
+    <script>
+      const id = new URLSearchParams(location.search).get("p");
+      const i = Math.max(
+        0,
+        PROJECTS.findIndex((p) => p.id === id),
+      );
+      const p = PROJECTS[i],
+        $ = (s) => document.getElementById(s);
+      document.title = `${p.name} | Ayush Rathour`;
+      for (const k of [
+        "name",
+        "intro",
+        "role",
+        "date",
+        "type",
+        "hard",
+        "outcome",
+      ])
+        $(k).textContent = p[k];
+      for (const t of p.does)
+        $("does").appendChild(document.createElement("li")).textContent = t;
+      $("shot").src = `assets/project_img/${p.id}_img.webp`;
+      $("shot").alt = `${p.name} preview`;
+      for (const k of ["live", "code"])
+        p[k] ? ($(k).href = p[k]) : $(k).remove();
+      for (const [k, step] of [
+        ["prev", -1],
+        ["next", 1],
+      ]) {
+        const o = PROJECTS[(i + step + PROJECTS.length) % PROJECTS.length];
+        $(k).href = `project.html?p=${o.id}`;
+        $(k).textContent = o.name;
+      }
+    </script>
+  </body>
+</html>

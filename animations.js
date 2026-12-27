@@ -7,7 +7,6 @@
   skills();
   if (window.anime) intro(window.anime);
   expand();
-  if (fine) tilt();
 
   const bar = document.body.appendChild(document.createElement("div"));
   bar.className = "progress";
@@ -134,62 +133,10 @@
         ease: "outExpo",
       });
 
-    // Work: heading letters, then each card swings up while its image wipes open.
+    // Work: heading letters.
     const workTitle = document.querySelector(".work h2");
     const workChars = split(workTitle);
     once(workTitle, () => rise(workChars));
-
-    $$(".card").forEach((card) => {
-      const row = [...card.parentElement.children];
-      const side =
-        row.length > 1 ? row.indexOf(card) - (row.length - 1) / 2 : 0;
-      const delay = row.indexOf(card) * 160;
-      const shot = card.querySelector(".shot"),
-        img = shot.querySelector("img"),
-        copy = card.querySelectorAll("h3, p");
-      utils.set([card, ...copy], { opacity: 0 });
-      once(card, () => {
-        animate(card, {
-          opacity: [0, 1],
-          x: [side * 90, 0],
-          y: [110, 0],
-          rotate: [side * 8, 0],
-          scale: [0.86, 1],
-          delay,
-          duration: 1300,
-          ease: "outElastic(1, .8)",
-        });
-        animate(shot, {
-          clipPath: [
-            "inset(100% 0% 0% 0% round 20px)",
-            "inset(0% 0% 0% 0% round 20px)",
-          ],
-          delay: delay + 100,
-          duration: 1100,
-          ease: "outExpo",
-          onComplete: () => shot.style.removeProperty("clip-path"),
-        });
-        // The CSS hover transition would fight the animation, so pause it.
-        img.style.transition = "none";
-        animate(img, {
-          scale: [1.5, 1],
-          delay: delay + 100,
-          duration: 1500,
-          ease: "outExpo",
-          onComplete: () => {
-            img.style.removeProperty("transform");
-            img.style.removeProperty("transition");
-          },
-        });
-        animate(copy, {
-          opacity: [0, 1],
-          x: [-36, 0],
-          delay: stagger(110, { start: delay + 350 }),
-          duration: 800,
-          ease: "outBack(1.8)",
-        });
-      });
-    });
 
     reveal(".about-grid", ".about-copy, .stats li, .certs", { y: [24, 0] });
 
@@ -302,26 +249,6 @@
       },
       { threshold: [0, 0.6] },
     ).observe(copy);
-  }
-
-  function tilt() {
-    $$(".card .shot").forEach((el) => {
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty(
-          "--ry",
-          `${((e.clientX - r.left) / r.width - 0.5) * 8}deg`,
-        );
-        el.style.setProperty(
-          "--rx",
-          `${(0.5 - (e.clientY - r.top) / r.height) * 8}deg`,
-        );
-      });
-      el.addEventListener("pointerleave", () => {
-        el.style.removeProperty("--rx");
-        el.style.removeProperty("--ry");
-      });
-    });
   }
 
   // Scrolling opens the hero images from a tilted stack into a flat row (a column on phones).
