@@ -1,6 +1,5 @@
 const gh = "https://github.com/ayush-rathour/";
 const site = (n) => `https://${n}.ayushrathour.site/`;
-// Text from the case studies on story.ayushrathour.site. Same order as index.html.
 const PROJECTS = [
   {
     id: "fintrack",
@@ -37,7 +36,26 @@ const PROJECTS = [
     ],
     hard: "Ten publishers send their feeds in different shapes. Turning them into short, clean summaries that end on whole sentences, and keeping the page useful when a feed fails, took the most care.",
     outcome:
-      "TechBrief is new, so there are no usage numbers to show. It is live, installable and can show saved and recent stories offline.",
+      "TechBrief is live and installable, and saved and recent stories stay readable offline. Ten differently shaped feeds now arrive as one consistent reading list.",
+  },
+  {
+    id: "readscape",
+    name: "Readscape",
+    role: "Designer and developer",
+    date: "December 2026",
+    type: "HTML, CSS, JavaScript, PWA",
+    live: site("readscape"),
+    code: gh + "readscape",
+    intro:
+      "Read any PDF like a real book, from a shelf that stays on your device.",
+    does: [
+      "A shelf that turns each PDF into a book, with its first page as the cover",
+      "Page turns, bookmarks, zoom, text selection and keyboard shortcuts",
+      "Books and reading progress saved in your browser, with no upload or account",
+    ],
+    hard: "Making paper feel real without making the reader slow. A page has to bend without stretching, while large PDFs stay within what a phone can draw, so only the pages near you are kept in memory.",
+    outcome:
+      "Readscape turns a PDF on your device into a book you can leaf through. It is live, installable and built on PDF.js, without a framework.",
   },
   {
     id: "plainly",
@@ -55,7 +73,8 @@ const PROJECTS = [
       "Five topics: Development, Technology, Design, Security and AI",
     ],
     hard: "Writing something short and plain is harder than writing something long and technical. Each note needs one clear idea and an everyday comparison that does not mislead, and fifty of them need to sound like the same person.",
-    outcome: "Plainly is new, so there are no traffic numbers to show.",
+    outcome:
+      "Fifty notes across five topics are now online, each with a level and reading time so readers can pick where to start.",
   },
   {
     id: "noviq",
@@ -92,7 +111,7 @@ const PROJECTS = [
     ],
     hard: "The hard part was deciding what counts. A streak that resets harshly feels like a punishment, and one that's too forgiving means nothing.",
     outcome:
-      "DevLog is young, so the numbers describe what exists today, not long-term use.",
+      "DevLog gives my daily work a visible record: short entries, streaks, an activity grid and a breakdown of time by tag.",
   },
   {
     id: "python",
@@ -127,6 +146,7 @@ const PROJECTS = [
       "A smooth write, compile, run and fix routine",
     ],
     hard: "The real challenge starts with pointers and memory management, which I'm learning now and which will shape the next programs.",
-    outcome: "A young collection and an honest start.",
+    outcome:
+      "Three working console programs that strengthened my grip on logic and the compile-and-fix cycle, and set up my next step: pointers and memory.",
   },
 ];

@@ -34,6 +34,7 @@ It is a static site written in plain HTML, CSS and JavaScript, with [anime.js](h
 | ---------------- | ---------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------- |
 | FinTrack         | Expense tracker that runs in the browser             | HTML, CSS, JavaScript, PWA  | [Live](https://fintrack.ayushrathour.site/) · [Code](https://github.com/ayush-rathour/fintrack) |
 | TechBrief        | Tech headlines and short summaries in one place      | HTML, CSS, JavaScript, PWA  | [Live](https://techbrief.ayushrathour.site/) · [Code](https://github.com/ayush-rathour/techbrief) |
+| Readscape        | PDF reader that feels like a real book               | HTML, CSS, JavaScript, PWA  | [Live](https://readscape.ayushrathour.site/) · [Code](https://github.com/ayush-rathour/readscape) |
 | Plainly          | Fifty short notes on how the web works               | HTML, CSS, JavaScript       | [Live](https://plainly.ayushrathour.site/) · [Code](https://github.com/ayush-rathour/plainly)   |
 | NOVIQ            | Store for learners and builders, with a free library | HTML, CSS, JavaScript, JSON | [Live](https://noviq.ayushrathour.site/) · [Code](https://github.com/ayush-rathour/noviq)       |
 | DevLog           | Daily journal for development work                   | HTML, CSS, JavaScript, JSON | [Live](https://devlog.ayushrathour.site/) · [Code](https://github.com/ayush-rathour/devlog)     |
@@ -215,7 +216,6 @@ Open to collaboration and open-source projects.
 - GitHub: [ayush-rathour](https://github.com/ayush-rathour)
 - LinkedIn: [ayushrathourrr](https://www.linkedin.com/in/ayushrathourrr/)
 - Instagram: [@ayushrathourrr](https://www.instagram.com/ayushrathourrr)
-- My story: [story.ayushrathour.site](https://story.ayushrathour.site)
 - All links: [links.ayushrathour.site](https://links.ayushrathour.site)
 
 ## Licence
