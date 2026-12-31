@@ -28,85 +28,233 @@
     <script src="analytics.js" defer></script>
     <style>
       main {
-        width: min(680px, 100% - 40px);
-        margin-inline: auto;
         line-height: 1.7;
-      }
-      .intro {
-        padding: 56px 0 48px;
-      }
-      .intro h1 {
-        font-size: clamp(36px, 6vw, 52px);
-        text-align: left;
-        margin: 16px 0 12px;
-      }
-      .intro p {
-        font-size: 19px;
-      }
-      main section {
-        padding: 40px 0;
-        border-top: 1px solid var(--line);
-      }
-      main h2 {
-        font-size: 26px;
-        margin-bottom: 16px;
-      }
-      main h3 {
-        font-size: 17px;
-        margin: 28px 0 4px;
-      }
-      main p + p {
-        margin-top: 14px;
       }
       main a:not(.btn) {
         color: var(--violet);
         text-decoration: underline;
         text-underline-offset: 3px;
       }
-      .body h3 + dl {
-        margin-top: 10px;
+      main p {
+        color: #3d4354;
       }
-      .date {
-        color: var(--muted);
-        font-size: 14px;
-      }
-      dl {
+
+      .intro {
         display: grid;
-        grid-template-columns: 110px minmax(0, 1fr);
-        gap: 14px 20px;
-      }
-      dt {
-        color: var(--muted);
-      }
-      @media (max-width: 600px) {
-        dl {
-          grid-template-columns: 1fr;
-          gap: 0;
-        }
-        dd {
-          margin-bottom: 14px;
-        }
-      }
-      main {
-        width: min(1160px, 100% - 40px);
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 40px 80px;
+        align-items: end;
+        padding: 72px 0 64px;
       }
       .intro h1 {
-        margin-top: 0;
+        margin: 0 0 24px;
+        font-size: clamp(44px, 7vw, 84px);
+        line-height: 1;
       }
-      main section {
+      .intro p {
+        max-width: 34ch;
+        font-size: clamp(19px, 2.2vw, 23px);
+        line-height: 1.55;
+      }
+      .facts > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        font-size: 15px;
+      }
+      .facts dt {
+        color: var(--muted);
+      }
+      .facts dd {
+        text-align: right;
+        font-weight: 500;
+      }
+
+      .block {
         display: grid;
         grid-template-columns: 240px minmax(0, 1fr);
-        gap: 16px 48px;
+        gap: 24px 48px;
+        padding: 64px 0;
+        border-top: 1px solid var(--line);
       }
-      main section h2 {
-        margin: 0;
+      .block > h2 {
+        font-size: 26px;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
       }
-      section > .body > h3:first-child {
-        margin-top: 0;
+      main h3 {
+        font-size: 18px;
+        line-height: 1.4;
       }
-      @media (max-width: 800px) {
-        main section {
+
+      .story {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 48px;
+      }
+      .story h3 {
+        margin-bottom: 10px;
+      }
+      .story p + p,
+      .other p + p {
+        margin-top: 14px;
+      }
+      .skill-cols ul {
+        list-style: none;
+      }
+
+      .skill-cols {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px 24px;
+      }
+      .skill-cols h3 {
+        padding-bottom: 10px;
+        margin-bottom: 8px;
+        border-bottom: 2px solid var(--ink);
+      }
+      .skill-cols li {
+        padding: 5px 0;
+        font-size: 15px;
+      }
+
+      .year {
+        display: grid;
+        grid-template-columns: 100px minmax(0, 1fr);
+        gap: 24px;
+      }
+      .year h3 {
+        position: sticky;
+        top: var(--nav-h);
+        align-self: start;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      .year ol {
+        list-style: none;
+        border-left: 1px solid #d5d8e6;
+      }
+      .year li {
+        position: relative;
+        display: grid;
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 16px;
+        padding: 3px 0 28px 28px;
+      }
+      .year li::before {
+        content: "";
+        position: absolute;
+        left: -5px;
+        top: 12px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--violet);
+        box-shadow: 0 0 0 4px #f5f5f7;
+      }
+      .year:last-child li:last-child {
+        padding-bottom: 0;
+      }
+      .year time {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 27px;
+      }
+      .year strong {
+        display: block;
+        font: 600 17px/1.6 var(--display);
+      }
+
+      .other article {
+        display: grid;
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 8px 32px;
+        padding: 28px 0;
+        border-top: 1px solid var(--line);
+      }
+      .other article:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+      .other .date {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .logos {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        margin: 24px 0;
+        list-style: none;
+      }
+      .logos li {
+        display: grid;
+        place-items: center;
+        height: 84px;
+        padding: 16px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .logos img {
+        max-width: 100%;
+        max-height: 40px;
+        object-fit: contain;
+      }
+
+      .next p {
+        max-width: 36ch;
+        color: var(--ink);
+        font: 500 clamp(22px, 3vw, 30px)/1.45 var(--display);
+        letter-spacing: -0.02em;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px 28px;
+        margin-top: 28px;
+      }
+
+      @media (max-width: 960px) {
+        .intro,
+        .block {
           grid-template-columns: minmax(0, 1fr);
+        }
+        .skill-cols {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .intro {
+          padding: 48px 0;
+        }
+        .block {
+          padding: 48px 0;
+        }
+        .story,
+        .year,
+        .other article {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .year {
+          gap: 16px;
+        }
+        .year h3 {
+          position: static;
+        }
+        .year li {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+          padding-left: 22px;
+        }
+        .logos {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
     </style>
@@ -207,217 +355,435 @@
         </div>
       </div>
     </dialog>
-    <main>
+    <main class="wrap">
       <div class="intro">
         <div>
-          <h1>About me</h1>
+          <h1>Hi, I'm Ayush.</h1>
           <p>
-            I’m Ayush Rathour, a student developer and UI designer from
-            Saharanpur, India. I make websites and apps that work well and are
-            pleasant to use.
+            A student developer and UI designer from India, making websites and
+            apps that work well and feel good to use.
           </p>
         </div>
+        <dl class="facts">
+          <div>
+            <dt>Based in</dt>
+            <dd>Saharanpur, India</dd>
+          </div>
+          <div>
+            <dt>Studying</dt>
+            <dd>B.Tech CSE, CGC Landran</dd>
+          </div>
+          <div>
+            <dt>Coding since</dt>
+            <dd>2022</dd>
+          </div>
+          <div>
+            <dt>Off screen</dt>
+            <dd>Books, music and coffee</dd>
+          </div>
+        </dl>
       </div>
-      <section>
-        <h2>How I started</h2>
-        <div class="body">
-          <p>
-            I was curious about how technology works: how a screen knows what
-            you tapped, and how the hidden parts fit together. In 2022 I began
-            coding on a phone, because that was what I had. It was not easy to
-            stay consistent, but I kept going.
-          </p>
-          <p>
-            I am now in my first year of B.Tech in Computer Science and
-            Engineering at CGC Landran. Outside coding, I enjoy books, music and
-            coffee.
-          </p>
+
+      <section class="block">
+        <h2>My story</h2>
+        <div class="story">
+          <div>
+            <h3>How I started</h3>
+            <p>
+              I wanted to know how technology works: how a screen knows what you
+              tapped, and how the hidden parts fit together. So in 2022 I
+              started coding on a phone, because that was what I had. Staying
+              consistent wasn't easy, but I kept going.
+            </p>
+            <p>
+              Today I'm in my first year of B.Tech in Computer Science and
+              Engineering.
+            </p>
+          </div>
+          <div>
+            <h3>How I work</h3>
+            <p>
+              “It works” isn't where I stop. I want to understand why it works,
+              make it better and finish the small details.
+            </p>
+            <p>
+              Before designing my portfolio, for example, I spent weeks studying
+              more than 200 award-winning ones.
+            </p>
+          </div>
         </div>
       </section>
-      <section>
-        <h2>How I work</h2>
-        <div class="body">
-          <p>
-            I don’t stop when something works. I want to know why it works,
-            improve it and finish the small details. Before designing my
-            portfolio, I spent weeks studying more than 200 award-winning
-            portfolios.
-          </p>
-        </div>
-      </section>
-      <section>
+
+      <section class="block">
         <h2>Skills</h2>
-        <div class="body">
-          <dl>
-            <dt>Design</dt>
-            <dd>UI and UX design, clear layouts that work on any screen</dd>
-            <dt>Web</dt>
-            <dd>HTML, CSS, JavaScript, Chart.js, installable web apps (PWA)</dd>
-            <dt>Programming</dt>
-            <dd>Python and C</dd>
-            <dt>Tools</dt>
-            <dd>Git, GitHub, Cloudflare Pages, browser developer tools</dd>
-          </dl>
+        <div class="skill-cols">
+          <div>
+            <h3>Design</h3>
+            <ul>
+              <li>UI and UX design</li>
+              <li>Clear layouts for any screen</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Web</h3>
+            <ul>
+              <li>HTML, CSS and JavaScript</li>
+              <li>Chart.js</li>
+              <li>Installable web apps (PWA)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Programming</h3>
+            <ul>
+              <li>Python</li>
+              <li>C</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <ul>
+              <li>Git and GitHub</li>
+              <li>Cloudflare Pages</li>
+              <li>Browser developer tools</li>
+            </ul>
+          </div>
         </div>
       </section>
-      <section>
+
+      <section class="block">
         <h2>Timeline</h2>
-        <div class="body">
-          <h3>2022</h3>
-          <dl>
-            <dt>May</dt>
-            <dd>
-              I started coding on a phone, learning HTML and CSS from tutorials.
-            </dd>
-          </dl>
-          <h3>2023</h3>
-          <dl>
-            <dt>Feb</dt>
-            <dd>
-              I put my first portfolio website online. I added JavaScript later.
-            </dd>
-          </dl>
-          <h3>2024</h3>
-          <dl>
-            <dt>May</dt>
-            <dd>I got my first laptop and began building bigger projects.</dd>
-            <dt>Jun</dt>
-            <dd>
-              I started learning Python.
-              <a href="project.html?p=python">Read the case study</a>
-            </dd>
-            <dt>Oct</dt>
-            <dd>
-              I built FinTrack, a tracker for income, expenses and savings. It
-              was my first truly useful project, and people around the world
-              have used it.
-              <a href="project.html?p=fintrack">Read the case study</a>
-            </dd>
-          </dl>
-          <h3>2025</h3>
-          <dl>
-            <dt>May</dt>
-            <dd>
-              I made small Python tools: a calculator, currency and temperature
-              converters, and a tip calculator.
-            </dd>
-          </dl>
-          <h3>2026</h3>
-          <dl>
-            <dt>Mar</dt>
-            <dd>
-              I refreshed my portfolio to make it faster and more accessible.
-            </dd>
-            <dt>Apr–Nov</dt>
-            <dd>
-              I rebuilt FinTrack (version 18) with PIN security, insights and
-              offline use. It has no accounts, cloud sync or ads.
-            </dd>
-            <dt>May–Jul</dt>
-            <dd>
-              I started using Git and GitHub. My first commit was in July, so
-              older projects have no history.
-            </dd>
-            <dt>Aug</dt>
-            <dd>
-              I started C programming to understand memory and pointers. I am
-              still learning. <a href="project.html?p=c">Read the case study</a>
-            </dd>
-            <dt>Oct</dt>
-            <dd>
-              I rebuilt this website with one design style, case studies, and
-              better accessibility and search visibility.
-            </dd>
-            <dt>Nov</dt>
-            <dd>
-              I launched NOVIQ, my store for learners and builders, one week
-              after starting it. It has 14 resources, a free library, bundles
-              and UPI ordering.
-              <a href="project.html?p=noviq">Read the case study</a>
-            </dd>
-            <dt>Nov</dt>
-            <dd>
-              DevLog, a daily journal for my development work.
-              <a href="project.html?p=devlog">Read the case study</a>
-            </dd>
-            <dt>Dec</dt>
-            <dd>
-              Plainly, 50 short notes that explain how the web works.
-              <a href="project.html?p=plainly">Read the case study</a>
-            </dd>
-            <dt>Dec</dt>
-            <dd>
-              TechBrief, tech headlines from ten publishers.
-              <a href="project.html?p=techbrief">Read the case study</a>
-            </dd>
-            <dt>Dec</dt>
-            <dd>
-              Readscape, a reader that opens PDFs like real books.
-              <a href="project.html?p=readscape">Read the case study</a>
-            </dd>
-          </dl>
+        <div>
+          <div class="year">
+            <h3>2022</h3>
+            <ol>
+              <li>
+                <time datetime="2022-05">May</time>
+                <p>
+                  I started coding on a phone, learning HTML and CSS from
+                  tutorials.
+                </p>
+              </li>
+            </ol>
+          </div>
+          <div class="year">
+            <h3>2023</h3>
+            <ol>
+              <li>
+                <time datetime="2023-02">Feb</time>
+                <p>
+                  I published my first portfolio website, and added JavaScript
+                  to it later.
+                </p>
+              </li>
+            </ol>
+          </div>
+          <div class="year">
+            <h3>2024</h3>
+            <ol>
+              <li>
+                <time datetime="2024-05">May</time>
+                <p>
+                  I got my first laptop and started building bigger projects.
+                </p>
+              </li>
+              <li>
+                <time datetime="2024-06">Jun</time>
+                <p>
+                  <strong>Python</strong>I began learning the language.
+                  <a
+                    href="project.html?p=python"
+                    aria-label="Read the Python case study"
+                    >Case study</a
+                  >
+                </p>
+              </li>
+              <li>
+                <time datetime="2024-10">Oct</time>
+                <p>
+                  <strong>FinTrack</strong>A tracker for income, expenses and
+                  savings. It was my first truly useful project, and people
+                  around the world have used it.
+                  <a
+                    href="project.html?p=fintrack"
+                    aria-label="Read the FinTrack case study"
+                    >Case study</a
+                  >
+                </p>
+              </li>
+            </ol>
+          </div>
+          <div class="year">
+            <h3>2025</h3>
+            <ol>
+              <li>
+                <time datetime="2025-05">May</time>
+                <p>
+                  I made a few small Python tools: a calculator, a tip
+                  calculator, and currency and temperature converters.
+                </p>
+              </li>
+            </ol>
+          </div>
+          <div class="year">
+            <h3>2026</h3>
+            <ol>
+              <li>
+                <time datetime="2026-03">Mar</time>
+                <p>
+                  I refreshed my portfolio to make it faster and more
+                  accessible.
+                </p>
+              </li>
+              <li>
+                <time datetime="2026-04">Apr–Nov</time>
+                <p>
+                  <strong>FinTrack, version 18</strong>A full rebuild with PIN
+                  security, insights and offline use, and no accounts, cloud
+                  sync or ads.
+                </p>
+              </li>
+              <li>
+                <time datetime="2026-05">May–Jul</time>
+                <p>
+                  <strong>Git and GitHub</strong>I started using both. My first
+                  commit was in July, so older projects have no history.
+                </p>
+              </li>
+              <li>
+                <time datetime="2026-08">Aug</time>
+                <p>
+                  <strong>C programming</strong>I took it up to understand
+                  memory and pointers, and I'm still learning.
+                  <a href="project.html?p=c" aria-label="Read the C case study"
+                    >Case study</a
+                  >
+                </p>
+              </li>
+              <li>
+                <time datetime="2026-10">Oct</time>
+                <p>
+                  <strong>A new version of this website</strong>One consistent
+                  design, case studies, and better accessibility and search
+                  visibility.
+                </p>
+              </li>
+              <li>
+                <time datetime="2026-11">Nov</time>
+                <p>
+                  <strong>DevLog</strong>A journal for developers daily work.
+                  <a
+                    href="project.html?p=devlog"
+                    aria-label="Read the DevLog case study"
+                    >Case study</a
+                  >
+                </p>
+              </li>
+              <li>
+                <time datetime="2026-12">Dec</time>
+                <p>
+                  <strong>Plainly</strong>Short notes that explain how the web
+                  works.
+                  <a
+                    href="project.html?p=plainly"
+                    aria-label="Read the Plainly case study"
+                    >Case study</a
+                  >
+                </p>
+              </li>
+              <li>
+                <time datetime="2026-12">Dec</time>
+                <p>
+                  <strong>TechBrief</strong>Tech headlines of the day from
+                  world's top publishers.
+                  <a
+                    href="project.html?p=techbrief"
+                    aria-label="Read the TechBrief case study"
+                    >Case study</a
+                  >
+                </p>
+              </li>
+              <li>
+                <time datetime="2026-12">Dec</time>
+                <p>
+                  <strong>Readscape</strong>Read PDFs and Wikipedia articles as
+                  books.
+                  <a
+                    href="project.html?p=readscape"
+                    aria-label="Read the Readscape case study"
+                    >Case study</a
+                  >
+                </p>
+              </li>
+            </ol>
+          </div>
         </div>
       </section>
-      <section>
+
+      <section class="block">
         <h2>Other work</h2>
-        <div class="body">
-          <h3>Varun’s artist portfolio</h3>
-          <p class="date">July 2025, my first paid work, made with Shaurya</p>
-          <p>
-            A website where Varun shows his sketch art and takes orders. I led
-            the design, mobile layout and animations.
-          </p>
-          <p>
-            The hardest part was making many images load quickly within a
-            seven-day deadline. The site launched within a week and the client
-            was happy.
-          </p>
-          <h3>Shaurya’s developer portfolio</h3>
-          <p class="date">Collaboration, now archived</p>
-          <p>
-            I improved the design, the layout on different screen sizes and the
-            scroll transitions.
-          </p>
-          <p>
-            Making it work well on every screen size was the hardest part and
-            made the biggest difference.
-          </p>
-          <h3>Link Space</h3>
-          <p class="date">November 2026</p>
-          <p>
-            One short link to my portfolio, projects and social profiles. I
-            designed and built it.
-          </p>
-          <p>
-            The hardest part was keeping it small, so it stays quick to read and
-            use.
-          </p>
+        <div class="other">
+          <article>
+            <div>
+              <h3>Varun's artist portfolio</h3>
+              <p class="date">My first paid work, with Shaurya, July 2025</p>
+            </div>
+            <div>
+              <p>
+                A website where Varun shows his sketch art and takes orders. I
+                led the design, mobile layout and animations.
+              </p>
+              <p>
+                The toughest part was making lots of images load quickly on a
+                seven-day deadline. The site went live within the week, and the
+                client was happy.
+              </p>
+            </div>
+          </article>
+          <article>
+            <div>
+              <h3>Shaurya's developer portfolio</h3>
+              <p class="date">A collaboration, now archived</p>
+            </div>
+            <div>
+              <p>
+                I improved the design, the responsive layout and the scroll
+                transitions. Getting it to work well on every screen size was
+                the hardest part, and it made the biggest difference.
+              </p>
+            </div>
+          </article>
+          <article>
+            <div>
+              <h3>Link Space</h3>
+              <p class="date">November 2026</p>
+            </div>
+            <div>
+              <p>
+                One short link to my portfolio, projects and social profiles,
+                designed and built by me. The challenge was keeping it small, so
+                it stays quick to read and use.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
-      <section>
+
+      <section class="block">
         <h2>Courses</h2>
-        <div class="body">
-          <p>
-            I have taken courses and workshops with AWS Academy, Be10x,
-            FutureSkills Prime, Google Cloud, MeitY, NASSCOM, NVIDIA, OpenAI,
-            OSEN and SmartEd.
-            <a
-              href="https://www.linkedin.com/in/ayushrathourrr/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >See my certificates on LinkedIn</a
-            >.
-          </p>
+        <div>
+          <p>I've taken courses and workshops with:</p>
+          <ul class="logos">
+            <li>
+              <img
+                src="assets/certificate_brands/aws-academy.webp"
+                alt="AWS Academy"
+                width="440"
+                height="111"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/certificate_brands/be10x.webp"
+                alt="Be10x"
+                width="389"
+                height="220"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/certificate_brands/futureskills-prime.webp"
+                alt="FutureSkills Prime"
+                width="312"
+                height="148"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/certificate_brands/google-cloud.webp"
+                alt="Google Cloud"
+                width="440"
+                height="70"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/certificate_brands/meity.webp"
+                alt="MeitY"
+                width="440"
+                height="145"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/certificate_brands/nasscom.webp"
+                alt="NASSCOM"
+                width="440"
+                height="70"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/certificate_brands/nvidia.webp"
+                alt="NVIDIA"
+                width="440"
+                height="87"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/certificate_brands/openai.webp"
+                alt="OpenAI"
+                width="440"
+                height="109"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/certificate_brands/osen.webp"
+                alt="OSEN"
+                width="333"
+                height="110"
+                loading="lazy"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/certificate_brands/smarted.webp"
+                alt="SmartEd"
+                width="440"
+                height="83"
+                loading="lazy"
+              />
+            </li>
+          </ul>
+          <a
+            href="https://www.linkedin.com/in/ayushrathourrr/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >See my certificates on LinkedIn</a
+          >
         </div>
       </section>
-      <section>
-        <h2>What’s next</h2>
-        <div class="body">
+
+      <section class="block next">
+        <h2>What's next</h2>
+        <div>
           <p>
             I want to build useful products that are bigger than a single
-            website. I don’t have a five-year plan. I will keep building and
-            stay open to new ideas.
+            website. I don't have a five-year plan, just a habit of building and
+            an open mind.
           </p>
+          <div class="actions">
+            <a class="btn" href="mailto:ayushrathour.dev@gmail.com">Email me</a>
+          </div>
         </div>
       </section>
     </main>
@@ -442,6 +808,47 @@
         "change",
         (e) => e.matches && drawer.close(),
       );
+    </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.umd.min.js"
+      defer
+    ></script>
+    <script>
+      // Magnetic "Email me" button, with the same feel as the home page buttons.
+      addEventListener("load", () => {
+        if (
+          !window.anime ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return;
+        const { animate } = window.anime;
+        const btn = document.querySelector(".next .btn");
+        // Vertical swipes still scroll the page; sideways drags pull the button.
+        btn.style.touchAction = "pan-y pinch-zoom";
+        const pull = (e) => {
+          const r = btn.getBoundingClientRect();
+          // A finger can drag far outside the button, so limit how far it follows.
+          const max = e.pointerType === "mouse" ? Infinity : 16;
+          const clamp = (v) => Math.max(-max, Math.min(max, v));
+          animate(btn, {
+            x: clamp((e.clientX - r.left - r.width / 2) * 0.25),
+            y: clamp((e.clientY - r.top - r.height / 2) * 0.35),
+            duration: 200,
+          });
+        };
+        const release = () =>
+          animate(btn, {
+            x: 0,
+            y: 0,
+            duration: 700,
+            ease: "outElastic(1, .5)",
+          });
+        btn.addEventListener("pointerdown", pull);
+        btn.addEventListener("pointermove", pull);
+        ["pointerup", "pointerleave", "pointercancel"].forEach((type) =>
+          btn.addEventListener(type, release),
+        );
+      });
     </script>
   </body>
 </html>

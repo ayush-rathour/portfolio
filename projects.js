@@ -47,15 +47,15 @@ const PROJECTS = [
     live: site("readscape"),
     code: gh + "readscape",
     intro:
-      "Read any PDF like a real book, from a shelf that stays on your device.",
+      "Read PDFs and Wikipedia articles like real books, from a shelf that stays on your device.",
     does: [
-      "A shelf that turns each PDF into a book, with its first page as the cover",
-      "Page turns, bookmarks, zoom, text selection and keyboard shortcuts",
-      "Books and reading progress saved in your browser, with no upload or account",
+      "Add a PDF, or paste a Wikipedia link to get a book with a cover, contents and chapters",
+      "Page turns, bookmarks, zoom, search and keyboard shortcuts",
+      "Page themes, brightness and page-turn sound, with no account and your place saved",
     ],
-    hard: "Making paper feel real without making the reader slow. A page has to bend without stretching, while large PDFs stay within what a phone can draw, so only the pages near you are kept in memory.",
+    hard: "Making paper feel real without making the reader slow. Large PDFs have to stay within what a phone can draw, so pages are prepared just before you need them and distant ones are dropped from memory.",
     outcome:
-      "Readscape turns a PDF on your device into a book you can leaf through. It is live, installable and built on PDF.js, without a framework.",
+      "Readscape turns a PDF or a Wikipedia article into a book you can leaf through. It is live, installable and built with PDF.js and pdf-lib, without a framework.",
   },
   {
     id: "plainly",
@@ -75,25 +75,6 @@ const PROJECTS = [
     hard: "Writing something short and plain is harder than writing something long and technical. Each note needs one clear idea and an everyday comparison that does not mislead, and fifty of them need to sound like the same person.",
     outcome:
       "Fifty notes across five topics are now online, each with a level and reading time so readers can pick where to start.",
-  },
-  {
-    id: "noviq",
-    name: "NOVIQ",
-    role: "Designer and developer",
-    date: "November 2026",
-    type: "HTML, CSS, JavaScript, JSON",
-    live: site("noviq"),
-    code: gh + "noviq",
-    intro:
-      "A store for learners and builders, with a free library to try first.",
-    does: [
-      "Contents, formats and licence stated up front",
-      "Word and text files that open anywhere, plus print-ready PDF and PNG posters",
-      "A free library to judge the quality before you buy",
-    ],
-    hard: "Without a payment gateway, a stranger has to pay a small shop by QR code and wait for a human to reply. That only works if every step is obvious.",
-    outcome:
-      "NOVIQ went from first commit to a full storefront in a week, and it has been refined since.",
   },
   {
     id: "devlog",
