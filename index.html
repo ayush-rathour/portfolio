@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Document and search metadata -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ayush Rathour | CSE Student &amp; Developer in India</title>
@@ -16,6 +17,8 @@
       content="I1HYV4nXfH6N4aePR6HkpyPHMN1ugxPWvTBHaxaZiyc"
     />
     <link rel="canonical" href="https://ayushrathour.site/" />
+
+    <!-- Social sharing previews -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AR.dev" />
     <meta property="og:locale" content="en_IN" />
@@ -51,12 +54,24 @@
       name="twitter:image"
       content="https://ayushrathour.site/assets/og-image.png?v=2"
     />
+
+    <!-- Icons and web app manifest -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Fonts and styles -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="work.css" />
+
+    <!-- Structured data for search engines -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -95,28 +110,28 @@
         ]
       }
     </script>
+
+    <!-- Analytics -->
     <script src="analytics.js" defer></script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="work.css" />
   </head>
   <body>
+    <!-- Floating header (script.js adds the glass effect and mobile menu) -->
     <header class="nav wrap">
       <a class="brand" href="#">AR.dev</a>
       <nav>
-        <a href="#work">Work</a><a href="#skills">Skills</a
-        ><a href="#about">About</a><a href="#contact">Contact</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
       <a
         class="btn"
         href="assets/resume_dec2026.pdf"
         target="_blank"
         rel="noopener"
-        >Resume ↗</a
       >
+        Resume ↗
+      </a>
       <button
         class="menu-btn"
         type="button"
@@ -137,6 +152,7 @@
         </svg>
       </button>
     </header>
+    <!-- Mobile menu -->
     <dialog class="drawer" id="drawer" aria-label="Menu">
       <div class="drawer-body">
         <div class="drawer-head">
@@ -161,8 +177,10 @@
           </button>
         </div>
         <nav>
-          <a href="#work">Work</a><a href="#skills">Skills</a
-          ><a href="#about">About</a><a href="#contact">Contact</a>
+          <a href="#work">Work</a>
+          <a href="#skills">Skills</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
         </nav>
         <div class="drawer-foot">
           <p>Open to collaboration and open-source projects.</p>
@@ -171,37 +189,42 @@
             href="assets/resume_dec2026.pdf"
             target="_blank"
             rel="noopener"
-            >Resume ↗</a
           >
+            Resume ↗
+          </a>
           <div class="drawer-social">
             <a
               href="https://github.com/ayush-rathour"
               target="_blank"
               rel="noopener noreferrer"
-              >GitHub</a
             >
+              GitHub
+            </a>
             <a
               href="https://www.linkedin.com/in/ayushrathourrr/"
               target="_blank"
               rel="noopener noreferrer"
-              >LinkedIn</a
             >
+              LinkedIn
+            </a>
             <a
               href="https://www.instagram.com/ayushrathourrr"
               target="_blank"
               rel="noopener noreferrer"
-              >Instagram</a
             >
+              Instagram
+            </a>
           </div>
         </div>
       </div>
     </dialog>
     <main>
+      <!-- Hero. Keep the h1 on one line: animations.js splits it at <br /> -->
       <section class="hero">
         <p>Hi, I'm <strong>Ayush Rathour</strong>, a CSE student</p>
         <h1>Design that feels<br />effortless.</h1>
-        <a class="btn" href="#work"
-          >View my work
+        <a class="btn" href="#work">
+          View my work
           <svg
             class="arrow"
             viewBox="0 0 16 16"
@@ -212,8 +235,9 @@
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" /></svg
-        ></a>
+            <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
+          </svg>
+        </a>
         <div class="fan-track">
           <div class="fan">
             <div class="shot left">
@@ -241,19 +265,19 @@
         </div>
       </section>
 
+      <!-- Selected work. work.js builds captions and thumbnails from data-name, data-intro and data-type -->
       <section id="work" class="work">
         <div class="track">
           <div class="pin">
             <h2>Selected work</h2>
-            <p class="work-note">
-              Scroll to browse, open a project to read about it.
-            </p>
+            <p class="work-note">Seven projects. Open one to read about it.</p>
             <div class="stage">
               <a
                 class="frame"
                 href="project.html?p=fintrack"
                 data-name="FinTrack"
                 data-type="HTML, CSS, JavaScript, PWA"
+                data-intro="An expense tracker that lives entirely in your browser."
               >
                 <img
                   src="assets/project_img/fintrack_img.webp"
@@ -266,6 +290,7 @@
                 href="project.html?p=techbrief"
                 data-name="TechBrief"
                 data-type="HTML, CSS, JavaScript, PWA"
+                data-intro="Headlines and short summaries from ten tech publishers, in one quiet place."
               >
                 <img
                   src="assets/project_img/techbrief_img.webp"
@@ -278,6 +303,7 @@
                 href="project.html?p=readscape"
                 data-name="Readscape"
                 data-type="HTML, CSS, JavaScript, PWA"
+                data-intro="Read PDFs and Wikipedia articles like real books."
               >
                 <img
                   src="assets/project_img/readscape_img.webp"
@@ -290,6 +316,7 @@
                 href="project.html?p=plainly"
                 data-name="Plainly"
                 data-type="HTML, CSS, JavaScript"
+                data-intro="Fifty short notes that explain how the web works."
               >
                 <img
                   src="assets/project_img/plainly_img.webp"
@@ -302,6 +329,7 @@
                 href="project.html?p=devlog"
                 data-name="DevLog"
                 data-type="HTML, CSS, JavaScript, JSON"
+                data-intro="A daily journal for my dev work, one day at a time."
               >
                 <img
                   src="assets/project_img/devlog_img.webp"
@@ -314,6 +342,7 @@
                 href="project.html?p=python"
                 data-name="Python Utilities"
                 data-type="Python"
+                data-intro="Command-line projects, from converters to billing systems."
               >
                 <img
                   src="assets/project_img/python_img.webp"
@@ -326,6 +355,7 @@
                 href="project.html?p=c"
                 data-name="C Projects"
                 data-type="C"
+                data-intro="Console programs for booking tickets and ATM banking."
               >
                 <img
                   src="assets/project_img/c_img.webp"
@@ -334,13 +364,11 @@
                 />
               </a>
             </div>
-            <p class="caption" aria-hidden="true">
-              <strong></strong><span></span><span></span>
-            </p>
           </div>
         </div>
       </section>
 
+      <!-- Skills. Each .chip drops in on scroll -->
       <section id="skills" class="skills">
         <h2>What I work with</h2>
         <p>
@@ -355,6 +383,7 @@
         </p>
       </section>
 
+      <!-- About -->
       <section id="about" class="about wrap">
         <div class="about-grid">
           <h2>About me</h2>
@@ -385,15 +414,14 @@
         </div>
       </section>
 
+      <!-- Contact -->
       <section id="contact" class="contact wrap">
         <div class="panel">
-          <div class="panel-intro">
-            <h2>Let's build it together.</h2>
-            <p>Open to collaboration and open-source projects.</p>
-            <a class="btn" href="mailto:ayushrathour.dev@gmail.com"
-              >ayushrathour.dev@gmail.com</a
-            >
-          </div>
+          <h2>Let's build it together.</h2>
+          <p>Open to collaboration and open-source projects.</p>
+          <a class="btn" href="mailto:ayushrathour.dev@gmail.com">
+            ayushrathour.dev@gmail.com
+          </a>
           <ul>
             <li>
               <a
@@ -532,10 +560,12 @@
         </div>
       </section>
     </main>
+    <!-- Footer -->
     <footer class="foot wrap">
-      <span>© 2022 - 2026 Ayush Rathour</span>
+      <span>© 2022 - <span id="year"></span> Ayush Rathour</span>
       <a href="#">Back to top ↑</a>
     </footer>
+    <!-- Scripts run in this order; anime.js must load before animations.js -->
     <script
       src="https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.umd.min.js"
       defer

@@ -788,9 +788,11 @@
       </section>
     </main>
     <footer class="foot wrap">
-      <span>© 2022 - 2026 Ayush Rathour</span><a href="#">Back to top ↑</a>
+      <span>© 2022 - <span id="year"></span> Ayush Rathour</span
+      ><a href="#">Back to top ↑</a>
     </footer>
     <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
       const nav = document.querySelector(".nav"),
         drawer = document.querySelector(".drawer");
       const stick = () => nav.classList.toggle("stuck", scrollY > 8);

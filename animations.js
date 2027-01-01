@@ -1,26 +1,41 @@
+/* Motion effects. The intro and reveals need anime.js; the rest do not. */
+
 (() => {
   // No motion for people who ask for less; the page stays fully visible.
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const $$ = (s) => [...document.querySelectorAll(s)];
-  const fine = matchMedia("(pointer: fine)").matches;
+
+  // Wraps each word and each of its letters in a span.
+  const toLetters = (words) =>
+    words
+      .map((word) => {
+        const chars = [...word].map((c) => `<span class="char">${c}</span>`);
+        return `<span class="word" aria-hidden="true">${chars.join("")}</span>`;
+      })
+      .join(" ");
 
   skills();
   if (window.anime) intro(window.anime);
   expand();
 
-  const bar = document.body.appendChild(document.createElement("div"));
-  bar.className = "progress";
-  // Measure the page only when its size changes, not on every scroll.
-  let max = 0;
-  const measure = () =>
-    (max = document.documentElement.scrollHeight - innerHeight);
-  new ResizeObserver(measure).observe(document.body);
-  addEventListener("resize", measure);
-  addEventListener(
-    "scroll",
-    () => (bar.style.transform = `scaleX(${max ? scrollY / max : 0})`),
-    { passive: true },
-  );
+  progressBar();
+
+  // Thin bar at the top showing how far the page has scrolled.
+  function progressBar() {
+    const bar = document.body.appendChild(document.createElement("div"));
+    bar.className = "progress";
+    // Measure the page only when its size changes, not on every scroll.
+    let max = 0;
+    const measure = () =>
+      (max = document.documentElement.scrollHeight - innerHeight);
+    new ResizeObserver(measure).observe(document.body);
+    addEventListener("resize", measure);
+    addEventListener(
+      "scroll",
+      () => (bar.style.transform = `scaleX(${max ? scrollY / max : 0})`),
+      { passive: true },
+    );
+  }
 
   function intro({ animate, stagger, utils }) {
     // Split the headline into letters, keeping words and the line break intact.
@@ -31,16 +46,7 @@
     );
     h1.innerHTML = h1.innerHTML
       .split("<br>")
-      .map((line) =>
-        line
-          .trim()
-          .split(" ")
-          .map(
-            (word) =>
-              `<span class="word" aria-hidden="true">${[...word].map((c) => `<span class="char">${c}</span>`).join("")}</span>`,
-          )
-          .join(" "),
-      )
+      .map((line) => toLetters(line.trim().split(" ")))
       .join("<br>");
 
     animate(".nav > *", {
@@ -72,30 +78,6 @@
       duration: 900,
     });
 
-    // Play each group once, when it scrolls into view.
-    const reveal = (trigger, targets, from, extra = {}) =>
-      $$(trigger).forEach((section) => {
-        const items = targets
-          ? [...section.querySelectorAll(targets)]
-          : [section];
-        utils.set(items, { opacity: 0 });
-        new IntersectionObserver(
-          ([entry], io) => {
-            if (!entry.isIntersecting) return;
-            io.disconnect();
-            animate(items, {
-              opacity: [0, 1],
-              ...from,
-              delay: stagger(90),
-              duration: 900,
-              ease: "outExpo",
-              ...extra,
-            });
-          },
-          { threshold: 0.15 },
-        ).observe(section);
-      });
-
     // Run a callback once, when an element scrolls into view.
     const once = (el, play, threshold = 0.2) =>
       new IntersectionObserver(
@@ -112,13 +94,7 @@
       const text = el.textContent.trim();
       el.setAttribute("aria-label", text);
       el.classList.add("mask");
-      el.innerHTML = text
-        .split(/\s+/)
-        .map(
-          (word) =>
-            `<span class="word" aria-hidden="true">${[...word].map((c) => `<span class="char">${c}</span>`).join("")}</span>`,
-        )
-        .join(" ");
+      el.innerHTML = toLetters(text.split(/\s+/));
       const chars = [...el.querySelectorAll(".char")];
       utils.set(chars, { opacity: 0 });
       return chars;
@@ -138,7 +114,22 @@
     const workChars = split(workTitle);
     once(workTitle, () => rise(workChars));
 
-    reveal(".about-grid", ".about-copy, .stats li, .certs", { y: [24, 0] });
+    // About: the text, stats and certificates slide up one after another.
+    const grid = document.querySelector(".about-grid"),
+      parts = [...grid.querySelectorAll(".about-copy, .stats li, .certs")];
+    utils.set(parts, { opacity: 0 });
+    once(
+      grid,
+      () =>
+        animate(parts, {
+          opacity: [0, 1],
+          y: [24, 0],
+          delay: stagger(90),
+          duration: 900,
+          ease: "outExpo",
+        }),
+      0.15,
+    );
 
     // The other headings rise letter by letter, like the hero.
     $$(".about h2, .contact h2").forEach((title) => {
@@ -182,25 +173,6 @@
         ease: "outCubic",
       });
     });
-
-    // The panel's light follows the pointer.
-    if (fine) {
-      panel.addEventListener("pointermove", (e) => {
-        const r = panel.getBoundingClientRect();
-        panel.style.setProperty(
-          "--mx",
-          `${((e.clientX - r.left) / r.width) * 100}%`,
-        );
-        panel.style.setProperty(
-          "--my",
-          `${((e.clientY - r.top) / r.height) * 100}%`,
-        );
-      });
-      panel.addEventListener("pointerleave", () => {
-        panel.style.removeProperty("--mx");
-        panel.style.removeProperty("--my");
-      });
-    }
 
     // Buttons lean toward the mouse or finger and spring back.
     $$(".btn").forEach((btn) => {

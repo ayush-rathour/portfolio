@@ -1,27 +1,66 @@
-/* ========== Base ========== */
+/*
+ * Shared stylesheet: index, about, project and 404 pages.
+ * Contents: Tokens, Base, Header, Mobile menu, Buttons and icons, Hero,
+ * Work, Skills, About, Contact, Footer, Scroll indicators, 404.
+ */
+
+/* ========== Tokens ========== */
 :root {
   --ink: #0b0e15;
   --muted: #667085;
   --violet: #4b39fb;
-  --teal: #0b7a99;
   --tile: #f3f4f9;
-  --band: #f7f8fc;
   --line: #e8eaf2;
   --display: "Space Grotesk", system-ui, sans-serif;
+
+  /* Space taken by the floating nav; script.js sets the measured value. */
+  --nav-h: 92px;
+
+  /* Frosted glass */
+  --glass: rgba(255, 255, 255, 0.45);
+  --glass-blur: blur(12px) saturate(180%);
+  --glass-edge: rgba(255, 255, 255, 0.8);
+  --glass-shadow:
+    inset 0 1px 1px #fff, inset 0 -1px 1px rgba(255, 255, 255, 0.7),
+    0 0 0 1px rgba(20, 24, 60, 0.08), 0 16px 40px rgba(40, 30, 120, 0.11);
 }
+@media (max-width: 700px) {
+  :root {
+    --glass-blur: blur(8px) saturate(160%);
+  }
+}
+
+/* ========== Base ========== */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  scrollbar-width: none; /* scrollbars are hidden site-wide */
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
 }
 body {
   font-family: Inter, system-ui, sans-serif;
   color: var(--ink);
-  background: #fff;
   line-height: 1.5;
+}
+/* Two elements in the selector so page-level "body" rules don't override it. */
+html body {
+  background: #f5f5f7;
+}
+body::before {
+  transform: translateZ(0); /* own layer, painted once */
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
 }
 a {
   color: inherit;
@@ -38,132 +77,41 @@ ul {
   width: min(1200px, 100% - 40px);
   margin-inline: auto;
 }
+@media (min-width: 1001px) and (hover: hover) and (pointer: fine) {
+  /* Wider gutters keep the section dots clear of the content. */
+  .wrap {
+    width: min(1200px, 100% - 128px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 }
-* {
-  scrollbar-width: none; /* Firefox and modern Chrome/Edge/Safari */
-  -ms-overflow-style: none; /* IE and legacy Edge */
-}
-*::-webkit-scrollbar {
-  display: none; /* Older Chrome, Edge, Safari and Opera */
-}
-/* Frosted glass: only where something sits behind it (the nav), plus a light finish on the contact panel. */
-:root {
-  --nav-h: 92px; /* space the floating nav takes; script.js measures the real value */
-  --glass: rgba(255, 255, 255, 0.55);
-  --glass-blur: blur(20px) saturate(180%);
-  --glass-edge: rgba(255, 255, 255, 0.8);
-  --glass-shadow:
-    inset 0 1px 0 #fff, 0 0 0 1px rgba(20, 24, 60, 0.07),
-    0 10px 30px rgba(20, 24, 60, 0.1);
-}
-html {
-  scroll-padding-top: var(--nav-h);
-}
-@media (min-width: 1001px) and (hover: hover) and (pointer: fine) {
-  /* Wider side gutters so the dots and labels never crowd the content. */
-  .wrap {
-    width: min(1200px, 100% - 128px);
-  }
-}
-:root {
-  --glass: rgba(255, 255, 255, 0.45);
-  --glass-shadow:
-    inset 0 1px 1px #fff, inset 0 -1px 1px rgba(255, 255, 255, 0.7),
-    0 0 0 1px rgba(20, 24, 60, 0.08), 0 16px 40px rgba(40, 30, 120, 0.11);
-}
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  body::before {
-    display: none;
-  }
-}
-:root {
-  --glass-blur: blur(12px) saturate(180%);
-}
-body::before {
-  transform: translateZ(0); /* its own layer, painted once */
-}
-@media (max-width: 700px) {
-  :root {
-    --glass-blur: blur(8px) saturate(160%);
-  }
-}
-/* Plain white everywhere, including the 404 page. */
-html body {
-  background: #f5f5f7;
-}
-
-/* ========== Buttons and icons ========== */
-.btn {
-  display: inline-block;
-  background: var(--ink);
-  color: #fff;
-  border-radius: 99px;
-  padding: 14px 28px;
-  font-weight: 600;
-  font-size: 16px;
-  transition: background 0.2s;
-}
-.btn:hover {
-  background: var(--violet);
-}
-/* Icons: sized to the text and tinted by it, so hover colors carry over. */
-.icon {
-  width: 1.125em;
-  height: 1.125em;
-  flex: none;
-}
-.btn {
-  transition: transform 0.2s;
-}
-/* Tinted glass for the main buttons. */
-.btn {
-  background: rgba(11, 14, 21, 0.85);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -2px 6px rgba(140, 125, 255, 0.45),
-    0 8px 22px rgba(20, 24, 60, 0.2);
-}
 
 /* ========== Header ========== */
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  min-height: 76px;
-}
-.brand {
-  font: 700 20px var(--display);
-}
-.nav nav {
-  display: flex;
-  gap: 24px;
-  font-size: 16px;
-  flex-wrap: wrap;
-}
-.nav nav a:hover {
-  color: var(--violet);
-}
 .nav {
   position: sticky;
   top: 12px;
   z-index: 9;
-  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
   min-height: 56px;
+  margin-top: 12px;
   padding: 8px 8px 8px 24px;
-  border-radius: 32px;
-}
-.nav {
-  background-color: var(--glass);
   border: 1px solid var(--glass-edge);
+  border-radius: 32px;
+  background-color: var(--glass);
   box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
 }
 @supports not (
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
@@ -172,20 +120,7 @@ html body {
     background-color: rgba(255, 255, 255, 0.96);
   }
 }
-@media (prefers-reduced-transparency: reduce) {
-  .nav {
-    background-color: #fff;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-/* Header is plain at the top of the page and turns to glass once you scroll. */
-.nav {
-  transition:
-    background-color 0.25s,
-    border-color 0.25s,
-    box-shadow 0.25s;
-}
+/* Plain at the top of the page, glass once scrolled. */
 .nav:not(.stuck) {
   background-color: transparent;
   border-color: transparent;
@@ -193,7 +128,39 @@ html body {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-/* Mobile sidebar */
+/* Edge refraction (Chromium); script.js adds .refract. */
+.nav.stuck.refract {
+  backdrop-filter: url(#lens) blur(6px) saturate(180%);
+}
+.brand {
+  font: 700 20px var(--display);
+}
+.nav nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 15px;
+}
+.nav nav a {
+  padding: 7px 13px;
+  border-radius: 99px;
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.nav nav a:hover {
+  color: var(--ink);
+}
+.nav nav a[aria-current] {
+  color: var(--violet);
+  background: rgba(75, 57, 251, 0.09);
+}
+.nav .btn {
+  padding: 9px 18px;
+  font-size: 14px;
+}
 .menu-btn {
   display: none;
   place-items: center;
@@ -211,23 +178,6 @@ html body {
   outline: 3px solid var(--violet);
   outline-offset: 2px;
 }
-/* Desktop nav: links sit by the email button, the current one gets a soft pill. */
-.nav nav {
-  gap: 4px;
-  margin-left: auto;
-  font-size: 15px;
-}
-.nav nav a:hover {
-  color: var(--ink);
-}
-.nav nav a[aria-current] {
-  color: var(--violet);
-  background: rgba(75, 57, 251, 0.09);
-}
-.nav .btn {
-  padding: 9px 18px;
-  font-size: 14px;
-}
 @media (max-width: 700px) {
   .nav {
     flex-wrap: nowrap;
@@ -241,13 +191,8 @@ html body {
     display: grid;
   }
 }
-/* Edge refraction on the header (Chromium; script.js adds .refract). */
-.nav.stuck.refract {
-  backdrop-filter: url(#lens) blur(6px) saturate(180%);
-}
 
-/* ========== Mobile menu ========== */
-/* Full-screen liquid glass menu */
+/* ========== Mobile menu (full-screen glass) ========== */
 .drawer {
   position: fixed;
   inset: 0;
@@ -313,13 +258,13 @@ html body {
 }
 .drawer .close {
   display: grid;
+  border: 1px solid #fff;
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.95),
     rgba(255, 255, 255, 0.3) 55%,
     rgba(255, 255, 255, 0.75)
   );
-  border: 1px solid #fff;
   box-shadow:
     inset 0 2px 3px #fff,
     inset 0 -4px 8px rgba(75, 57, 251, 0.12),
@@ -332,7 +277,7 @@ html body {
 }
 .drawer nav a {
   width: min(210px, 100%);
-  padding: 20px 0 0;
+  padding-top: 20px;
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -355,19 +300,15 @@ html body {
   margin-top: auto;
   text-align: center;
 }
+.drawer-foot p {
+  font-size: 14px;
+  color: #3d455c;
+}
 .drawer-foot .btn {
-  background: #000;
-  color: #fff;
   min-width: 190px;
+  background: #000;
   text-align: center;
 }
-
-/* Buttons and icons, continued: must stay after the rules above */
-.btn:hover {
-  background: rgba(75, 57, 251, 0.9);
-}
-
-/* Mobile menu, continued: must stay after the rules above */
 .drawer-social {
   display: flex;
   justify-content: center;
@@ -380,18 +321,6 @@ html body {
 .drawer-social a + a {
   border-left: 1px solid rgba(20, 24, 60, 0.3);
 }
-
-/* Header, continued: must stay after the rules above */
-.nav nav a {
-  padding: 7px 13px;
-  border-radius: 99px;
-  color: var(--muted);
-  transition:
-    color 0.2s,
-    background-color 0.2s;
-}
-
-/* Mobile menu, continued: must stay after the rules above */
 @supports not (
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {
@@ -399,13 +328,7 @@ html body {
     background: #fff;
   }
 }
-@media (prefers-reduced-transparency: reduce) {
-  .drawer {
-    background: #fff;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
+/* Lock page scroll while the menu is open. */
 :root:has(.drawer[open]) {
   overflow: hidden;
 }
@@ -417,68 +340,145 @@ html body {
   }
 }
 
-/* ========== Hero ========== */
-h1,
-h2,
-h3 {
-  font-family: var(--display);
+/* Solid surfaces for the header and menu when asked for. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body::before {
+    display: none;
+  }
+  .nav.stuck,
+  .nav.stuck.refract,
+  .drawer {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
+
+/* ========== Buttons and icons ========== */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 99px;
+  background: rgba(11, 14, 21, 0.85);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 6px rgba(140, 125, 255, 0.45),
+    0 8px 22px rgba(20, 24, 60, 0.2);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+/* Must follow ".drawer-foot .btn" so that button also changes on hover. */
+.btn:hover {
+  background: rgba(75, 57, 251, 0.9);
+}
+.icon {
+  flex: none;
+  width: 1.125em;
+  height: 1.125em;
+}
+
+/* ========== Hero ========== */
 .hero {
+  position: relative;
+  padding-top: 58px;
   text-align: center;
-  padding-top: 70px;
-  overflow: hidden;
+  overflow: hidden; /* fallback */
+  overflow: clip; /* unlike "hidden", keeps sticky working */
 }
 .hero > p {
-  font-size: 18px;
+  padding-inline: 20px;
   color: var(--muted);
+  font: 400 clamp(18px, 2.1vw, 24px) / 1.4 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.hero > p strong {
+  font-weight: 600;
+  color: var(--ink);
 }
 h1 {
+  margin: 18px 20px 34px;
   font-size: clamp(44px, 8.9vw, 128px);
   line-height: 0.96;
   letter-spacing: -0.045em;
-  margin: 18px 20px 34px;
+}
+.hero .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 24px;
+}
+.hero .btn .arrow {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+/* Static image fan; animations.js adds .scrolly to expand it on scroll. */
+.fan-track {
+  height: 220vh;
 }
 .fan {
   position: relative;
   width: min(1300px, 100%);
-  aspect-ratio: 1300/313;
+  aspect-ratio: 1300 / 313;
   margin: 56px auto 0;
   overflow: hidden;
+}
+@media (max-width: 600px) {
+  .fan {
+    aspect-ratio: 1300 / 400;
+  }
 }
 .fan .shot {
   position: absolute;
   width: 34.6%;
-  aspect-ratio: 450/266;
-  box-shadow: 0 24px 50px rgba(20, 24, 60, 0.13);
-}
-.fan .left {
-  left: 2.5%;
-  top: 6%;
-  transform: rotate(-7deg);
-}
-.fan .mid {
-  left: 32.7%;
-  top: 0;
-  z-index: 2;
-}
-.fan .right {
-  right: 2.5%;
-  top: 6%;
-  transform: rotate(7deg);
-}
-.shot {
-  position: relative;
+  aspect-ratio: 450 / 266;
   overflow: hidden;
   background: var(--tile);
   border: 1px solid var(--line);
   border-radius: 20px;
+  box-shadow: 0 24px 50px rgba(20, 24, 60, 0.13);
+}
+.fan .left {
+  top: 6%;
+  left: 2.5%;
+  transform: rotate(-7deg);
+}
+.fan .mid {
+  top: 0;
+  left: 32.7%;
+  z-index: 2;
+}
+.fan .right {
+  top: 6%;
+  right: 2.5%;
+  transform: rotate(7deg);
+}
+.fan.scrolly {
+  position: sticky;
+  top: var(--nav-h);
+  width: 100%;
+  height: calc(100vh - var(--nav-h));
+  aspect-ratio: auto;
+  margin-top: 26px;
+}
+.fan.scrolly .shot {
+  top: 0;
+  right: auto;
+  left: 50%;
+  contain: layout paint;
+  will-change: transform;
 }
 .shot img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
+/* Placeholder showing the file path of a missing image (script.js). */
 .shot.missing img {
   display: none;
 }
@@ -494,14 +494,13 @@ h1 {
   text-align: center;
   overflow-wrap: anywhere;
 }
-@media (max-width: 600px) {
-  .fan {
-    aspect-ratio: 1300/400;
+@media (prefers-reduced-motion: reduce) {
+  .fan-track {
+    height: auto;
   }
 }
-.hero {
-  position: relative;
-}
+
+/* Letter animations (animations.js) */
 .word {
   display: inline-block;
   white-space: nowrap;
@@ -509,76 +508,20 @@ h1 {
 .char {
   display: inline-block;
 }
-/* Scroll-to-expand hero. "clip" keeps sticky working, unlike "hidden". */
-.hero {
-  overflow: clip;
-}
-.fan-track {
-  height: 220vh;
-}
-.fan.scrolly {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 100vh;
-  aspect-ratio: auto;
-  margin-top: 26px;
-}
-.fan.scrolly .shot {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  right: auto;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fan-track {
-    height: auto;
-  }
-}
-.hero {
-  padding-top: 58px; /* the nav now has a top margin */
-}
-/* Keep the expanding images clear of the nav. */
-.fan.scrolly {
-  top: var(--nav-h);
-  height: calc(100vh - var(--nav-h));
-}
-.hero .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding-right: 24px;
-}
-.hero .btn .arrow {
-  width: 1em;
-  height: 1em;
-  flex: none;
-}
-/* Contact links: a centered row that wraps evenly on smaller screens. */
-/* Masked letter rise for section headings. */
 .mask .word {
   overflow: clip;
   vertical-align: top;
   padding: 0 0.04em 0.14em;
   margin: 0 -0.04em -0.14em;
 }
-.fan.scrolly .shot {
-  contain: layout paint;
-  will-change: transform;
-}
-.hero > p strong {
-  font-weight: 600;
-  color: var(--ink);
-}
 
-/* ========== Selected work ========== */
+/* ========== Selected work (layout is in work.css) ========== */
 .work {
   padding-top: 92px;
 }
 .work h2 {
   font-size: 48px;
   letter-spacing: -0.02em;
-  margin-bottom: 34px;
 }
 @media (max-width: 900px) {
   .work h2 {
@@ -586,277 +529,37 @@ h1 {
   }
 }
 
-/* ========== Project cards (not used by the current HTML) ========== */
-.row {
-  display: grid;
-  gap: 24px;
-  margin-bottom: 56px;
-}
-.two {
-  grid-template-columns: repeat(2, 1fr);
-}
-.three {
-  grid-template-columns: repeat(3, 1fr);
-}
-.card .shot {
-  height: 340px;
-  margin-bottom: 18px;
-}
-.one .shot {
-  height: 500px;
-}
-.three .shot {
-  height: 240px;
-}
-.card h3 {
-  font-size: 26px;
-  line-height: 1.3;
-}
-.card p {
-  color: var(--muted);
-  font-size: 16px;
-  margin-top: 4px;
-}
-
-/* Mobile menu, continued: must stay after the rules above */
-.drawer-foot p {
-  font-size: 14px;
-  color: #3d455c;
-}
-
-/* Project cards (not used by the current HTML), continued: must stay after the rules above */
-.card .tags {
-  font-size: 14px;
-  margin-top: 6px;
-}
-.tags.violet {
-  color: var(--violet);
-}
-.tags.teal {
-  color: var(--teal);
-}
-@media (max-width: 900px) {
-  .three {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (max-width: 600px) {
-  .two,
-  .three {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-  .row {
-    margin-bottom: 40px;
-  }
-  .card .shot,
-  .one .shot,
-  .three .shot {
-    height: 230px;
-  }
-}
-.card .shot {
-  transform: perspective(900px) rotateX(var(--rx, 0deg))
-    rotateY(var(--ry, 0deg));
-  transition:
-    transform 0.25s ease-out,
-    box-shadow 0.25s;
-}
-.card .shot:hover {
-  box-shadow: 0 22px 44px rgba(40, 30, 120, 0.14);
-}
-.card .shot img {
-  transition: transform 0.5s ease;
-}
-.card .shot:hover img {
-  transform: scale(1.05);
-}
-/* Source links beside the project tags. */
-.tags a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.card h3 {
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.card .tags {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(20, 24, 60, 0.1);
-  font-size: 13px;
-  color: var(--muted);
-}
-.card .tags a:hover {
-  color: var(--violet);
-}
-/* Featured project: title and action on the left, story on the right. */
-.one .card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  grid-template-rows: auto auto auto auto 1fr;
-  column-gap: 40px;
-}
-.one .shot {
-  grid-column: 1 / -1;
-  margin-bottom: 32px;
-}
-.one h3 {
-  grid-column: 1;
-  font-size: clamp(34px, 4.4vw, 48px);
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-}
-.one .visit {
-  grid-column: 1;
-  grid-row: 3 / span 3;
-  justify-self: start;
-  align-self: start;
-  margin-top: 20px;
-  padding: 11px 22px;
-  font-size: 14px;
-}
-.one .card p {
-  grid-column: 2;
-}
-.one .card p:nth-of-type(1) {
-  grid-row: 2;
-  margin: 0 0 12px;
-  font-size: clamp(19px, 2vw, 24px);
-  line-height: 1.45;
-  color: var(--ink);
-}
-.one .card p:nth-of-type(2) {
-  grid-row: 3;
-}
-.one .card .tags {
-  grid-row: 4;
-  margin-top: 24px;
-}
-@media (max-width: 700px) {
-  .one .card {
-    display: block;
-  }
-  .one .shot {
-    margin-bottom: 20px;
-  }
-  .one .visit {
-    display: inline-block;
-    margin: 12px 0 16px;
-  }
-}
-/* Matching cards: equal description space, dividers on one line. */
-.two .card,
-.three .card {
-  display: flex;
-  flex-direction: column;
-}
-.two .shot,
-.three .shot {
-  flex: none;
-}
-.two .card p:not(.tags),
-.three .card p:not(.tags) {
-  min-height: 3.2em; /* two lines */
-  margin-bottom: 14px;
-  text-wrap: pretty;
-}
-.two .card .tags,
-.three .card .tags {
-  margin-top: auto;
-}
-@media (max-width: 600px) {
-  .two .card p:not(.tags),
-  .three .card p:not(.tags) {
-    min-height: 0;
-  }
-}
-@media (min-width: 701px) {
-  .one .card {
-    grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: 56px;
-  }
-  .one h3,
-  .one .visit {
-    grid-row: 2 / span 3;
-    align-self: start;
-  }
-  .one .visit {
-    /* title height plus a small gap */
-    margin-top: calc(clamp(34px, 4.4vw, 48px) * 1.1 + 16px);
-  }
-  .one .card p {
-    max-width: 760px;
-  }
-}
-@media (max-width: 700px) {
-  .one .card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: none;
-    column-gap: 16px;
-    align-items: center;
-  }
-  .one .card > * {
-    grid-column: 1 / -1;
-    grid-row: auto;
-  }
-  .one .card h3 {
-    grid-column: 1;
-  }
-  .one .card .visit {
-    grid-column: 2;
-    margin: 0;
-    padding: 10px 18px;
-  }
-  .one .card p:nth-of-type(1),
-  .one .card p:nth-of-type(2) {
-    grid-column: 1 / -1;
-    grid-row: auto;
-  }
-  .one .card p:nth-of-type(1) {
-    margin-top: 14px;
-  }
-  .one .card .tags {
-    grid-row: auto;
-  }
-}
-
 /* ========== Skills ========== */
 .skills {
-  text-align: center;
   padding: 126px 20px 130px;
-}
-.skills h2 {
-  font-size: 20px;
-  color: var(--muted);
-  margin-bottom: 28px;
-}
-.skills p {
-  max-width: 1040px;
-  margin: auto;
-  font: 400 clamp(26px, 3.2vw, 44px)/1.95 var(--display);
-}
-.chip {
-  display: inline-block;
-  color: var(--violet);
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  padding: 0 0.4em;
-  line-height: 1.85;
+  text-align: center;
 }
 @media (min-width: 1001px) and (hover: hover) and (pointer: fine) {
   .skills {
     padding-inline: 64px;
   }
 }
-/* Skills: text is visible from the start, each chip drops in and bounces.
-   Chips keep their space while hidden, so the sentence never jumps. */
+.skills h2 {
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 20px;
+}
+.skills p {
+  max-width: 1040px;
+  margin: auto;
+  font: 400 clamp(26px, 3.2vw, 44px) / 1.95 var(--display);
+}
+.chip {
+  display: inline-block;
+  padding: 0 0.4em;
+  border: 1px solid #fff;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: var(--glass-shadow);
+  color: var(--violet);
+  line-height: 1.85;
+}
+/* Chips keep their space while hidden, then drop in one by one. */
 .armed .chip {
   opacity: 0;
 }
@@ -884,15 +587,8 @@ h1 {
     transform: none;
   }
 }
-.chip,
-.lost .actions .ghost {
-  background: rgba(255, 255, 255, 0.6);
-  box-shadow: var(--glass-shadow);
-  border-color: #fff;
-}
 
 /* ========== About ========== */
-/* About: open layout, no panel. A hairline separates the blocks. */
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -900,10 +596,12 @@ h1 {
   padding-top: 64px;
   border-top: 1px solid var(--line);
 }
-.about h2 {
+/* Section headings shared by About and Contact */
+.about h2,
+.panel h2 {
   font-size: clamp(34px, 4.4vw, 48px);
-  letter-spacing: -0.03em;
   line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 .about-brief {
   max-width: 34em;
@@ -911,9 +609,9 @@ h1 {
   font-size: clamp(19px, 2vw, 24px);
 }
 .about-link {
+  color: var(--violet);
   font-size: 14px;
   font-weight: 600;
-  color: var(--violet);
 }
 .stats {
   grid-column: 2;
@@ -929,12 +627,12 @@ h1 {
 }
 .stats strong {
   display: block;
-  font: 500 clamp(30px, 8vw, 36px)/1.3 var(--display);
+  font: 500 clamp(30px, 8vw, 36px) / 1.3 var(--display);
 }
 .stats span {
   display: block;
-  font-size: 14px;
   color: var(--muted);
+  font-size: 14px;
 }
 .certs {
   grid-column: 1 / -1;
@@ -960,7 +658,6 @@ h1 {
 }
 
 /* ========== Contact ========== */
-/* Contact: same grid, type and hairlines as About. */
 .contact {
   padding: 96px 0 48px;
 }
@@ -972,14 +669,8 @@ h1 {
   padding-top: 64px;
   border-top: 1px solid var(--line);
 }
-.panel-intro {
-  display: contents;
-}
 .panel h2 {
   grid-row: span 3;
-  font-size: clamp(34px, 4.4vw, 48px);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
   text-wrap: balance;
 }
 .panel p,
@@ -991,25 +682,6 @@ h1 {
   margin-bottom: 24px;
   font-size: clamp(19px, 2vw, 24px);
 }
-
-/* Hero, continued: must stay after the rules above */
-/* Intro line: type only. The name carries it. */
-.hero > p {
-  padding-inline: 20px;
-  font: 400 clamp(18px, 2.1vw, 24px)/1.4 var(--display);
-  letter-spacing: -0.01em;
-  color: var(--muted);
-  text-wrap: balance;
-}
-
-/* Project cards (not used by the current HTML), continued: must stay after the rules above */
-.card p {
-  font-size: 15px;
-  line-height: 1.6;
-  max-width: 62ch;
-}
-
-/* Contact, continued: must stay after the rules above */
 .panel .btn {
   justify-self: start;
   max-width: 100%;
@@ -1033,13 +705,6 @@ h1 {
 .panel li a:hover {
   color: var(--violet);
 }
-
-/* Project cards (not used by the current HTML), continued: must stay after the rules above */
-.card h3 a:hover {
-  color: var(--violet);
-}
-
-/* Contact, continued: must stay after the rules above */
 .panel li .icon {
   grid-row: span 2;
   width: 20px;
@@ -1049,8 +714,8 @@ h1 {
   font: 600 16px var(--display);
 }
 .c-sub {
-  font-size: 13px;
   color: var(--muted);
+  font-size: 13px;
   overflow-wrap: anywhere;
 }
 @media (max-width: 700px) {
@@ -1070,14 +735,14 @@ h1 {
   .panel ul {
     grid-column: auto;
   }
+  .panel .btn {
+    padding-inline: 20px;
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
   .panel ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 16px;
     margin-top: 36px;
-  }
-  .panel .btn {
-    padding-inline: 20px;
-    font-size: clamp(13px, 3.8vw, 16px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1100,40 +765,31 @@ h1 {
   color: var(--violet);
 }
 
-/* Project cards (not used by the current HTML), continued: must stay after the rules above */
-.card .tags a {
-  flex: none;
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-/* ========== Section dots and scroll progress ========== */
+/* ========== Scroll progress (animations.js) and section dots (script.js) ========== */
 .progress {
   position: fixed;
   top: 0;
   left: 0;
+  z-index: 10;
   width: 100%;
   height: 3px;
   background: var(--violet);
-  transform-origin: left;
   transform: scaleX(0);
-  z-index: 10;
+  transform-origin: left;
 }
-/* Section scrollbar, desktop only: small dots, the current one stretches and fills. */
 .dots {
-  display: none;
+  display: none; /* desktop only */
 }
 @media (min-width: 1001px) and (hover: hover) and (pointer: fine) {
   .dots {
     position: fixed;
-    right: 18px;
     top: 50%;
-    translate: 0 -50%;
+    right: 18px;
     z-index: 8;
     display: flex;
     flex-direction: column;
     align-items: center;
+    translate: 0 -50%;
   }
 }
 .dots a {
@@ -1144,20 +800,12 @@ h1 {
   padding: 4px 0;
   border-radius: 99px;
 }
-
-/* Hero, continued: must stay after the rules above */
-.shot > a {
-  display: block;
-  height: 100%;
-}
-
-/* Section dots and scroll progress, continued: must stay after the rules above */
 .dots a::before {
   content: "";
   width: 6px;
   height: 6px;
   border-radius: 99px;
-  /* The violet layer is the progress fill; it only shows on the current dot. */
+  /* The violet layer is the progress fill, shown only on the current dot. */
   background: linear-gradient(var(--violet), var(--violet)) top / 100% 0
     no-repeat #c9cbda;
   transition:
@@ -1173,17 +821,19 @@ h1 {
 }
 .dots span {
   position: absolute;
-  right: calc(100% + 6px);
   top: 50%;
-  translate: 4px -50%;
+  right: calc(100% + 6px);
   padding: 2px 6px;
+  border: 1px solid var(--glass-edge);
   border-radius: 4px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--glass-shadow);
   color: var(--ink);
   font: 500 12px var(--display);
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
+  translate: 4px -50%;
   transition:
     opacity 0.2s,
     translate 0.2s;
@@ -1199,38 +849,15 @@ h1 {
     transition: none;
   }
 }
-.dots span {
-  background: var(--glass);
-  border: 1px solid var(--glass-edge);
-  box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-}
-
-/* Header, continued: must stay after the rules above */
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .nav.stuck,
-  .nav.stuck.refract,
-  .dots span,
-  .drawer {
-    background: #fff;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-/* Section dots and scroll progress, continued: must stay after the rules above */
-/* Hidden dot labels shouldn't blur anything. */
-.dots span {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  background: rgba(255, 255, 255, 0.92);
-}
 
 /* ========== 404 page ========== */
-/* 404 page. */
 body .zero {
   background: var(--glass);
+  border-color: #fff;
+  box-shadow: var(--glass-shadow);
+}
+.lost .actions .ghost {
+  background: rgba(255, 255, 255, 0.6);
   border-color: #fff;
   box-shadow: var(--glass-shadow);
 }

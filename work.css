@@ -1,3 +1,6 @@
+/* Selected work: a grid of projects, and a scroll-driven spotlight on desktop. */
+
+/* Cross-fade between pages. */
 @view-transition {
   navigation: auto;
 }
@@ -6,93 +9,159 @@
     navigation: none;
   }
 }
+
+/* ========== Heading ========== */
 .work {
+  /* Lines content up with the 1200px page column. */
   --side: max(20px, (100% - 1200px) / 2);
 }
-.work h2 {
-  font-size: 32px;
-  margin: 0;
+.work h2,
+.work-note {
   padding-inline: var(--side);
+}
+.work h2 {
+  margin-bottom: 4px;
 }
 .work-note {
   color: var(--muted);
   font-size: 15px;
-  padding-inline: var(--side);
 }
+
+/* ========== Grid: first project full width, the rest in two columns ========== */
 .stage {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
-  gap: 20px;
-  padding: 32px var(--side);
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 12px;
+  padding: 24px var(--side);
 }
 .frame {
   display: block;
-  aspect-ratio: 16/9;
+  min-width: 0;
+}
+.frame:first-child {
+  grid-column: 1 / -1;
+}
+.frame img,
+.shelf img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   border-radius: 6px;
-  overflow: hidden;
-  background: var(--tile);
 }
 .frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.35s;
+  background: var(--tile);
 }
-.caption {
+.info {
+  display: block;
+  padding-top: 8px;
+}
+.info b {
+  display: block;
+  font: 600 17px var(--display);
+}
+.info small,
+.info em,
+.shelf {
   display: none;
 }
-@media (hover: hover) {
-  .frame:hover img {
-    transform: scale(1.04);
-  }
+.frame:first-child small {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .frame img {
-    transition: none;
-  }
-}
-.curve .pin {
+
+/* ========== Spotlight (work.js adds .spot) ========== */
+.spot .pin {
   position: sticky;
   top: var(--nav-h);
-  height: calc(100svh - var(--nav-h));
   display: flex;
   flex-direction: column;
   justify-content: center;
+  height: calc(100svh - var(--nav-h));
 }
-.curve .stage {
+.spot h2 {
+  font-size: 36px;
+}
+.spot .work-note {
+  margin-bottom: 20px;
+}
+.spot .stage {
   display: block;
   position: relative;
+  height: min(420px, calc(100svh - var(--nav-h) - 240px));
+  margin-inline: var(--side);
   padding: 0;
-  margin-block: 24px;
-  perspective: 1400px;
   overflow: clip;
 }
-.curve .frame {
+.spot .frame {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--w);
-  translate: -50% -50%;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 40px;
+  will-change: transform;
+  backface-visibility: hidden;
 }
-.curve .caption {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin-inline: var(--side);
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  font-size: 15px;
+.spot .frame img {
+  height: 100%;
+  aspect-ratio: auto;
 }
-.caption span {
+.spot .info {
+  align-self: center;
+  padding: 0;
+}
+.spot .info b {
+  font-size: 40px;
+  line-height: 1.15;
+}
+.spot .info small {
+  display: block;
+  margin: 14px 0;
   color: var(--muted);
+  font-size: 18px;
 }
-.caption span:last-child {
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
+.spot .info em {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  font-style: normal;
 }
-@media (max-width: 700px) {
-  .caption span:nth-of-type(1) {
-    display: none;
-  }
+.spot .info em + em {
+  margin-top: 20px;
+  color: var(--violet);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ========== Thumbnail shelf under the spotlight ========== */
+.spot .shelf {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 12px;
+  margin: 20px var(--side) 0;
+}
+.shelf button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.shelf button:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
+.shelf img {
+  border: 2px solid transparent;
+}
+.shelf [aria-current="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.shelf [aria-current="true"] img {
+  border-color: var(--violet);
 }
